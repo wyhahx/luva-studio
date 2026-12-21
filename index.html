@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUVA — сайты для малого бизнеса за 2 дня</title>
+<meta name="description" content="LUVA Studio, Красноярск. Сайты для малого бизнеса: 15 000 ₽, 2 дня, без предоплаты. Цены, примеры работ и контакты.">
+<meta name="theme-color" content="#FFFBF3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFFBF3;
+  --paper:#FFF7EC;
+  --sand:#F4E7D6;
+  --peach:#FFD8B5;
+  --gold:#E7A55A;
+  --rose:#E9B8A6;
+  --sky:#CFE4F8;
+  --ink:#33281F;
+  --muted:#8A7866;
+  --line:rgba(51,40,31,.12);
+  --serif:"Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+  --sans:"Manrope", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+html,body{margin:0; padding:0}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-weight:400;
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:#FFDCA8; color:var(--ink)}
+a{color:inherit}
+img{max-width:100%; display:block}
+
+/* ---------- progress ---------- */
+#progress{
+  position:fixed; left:0; top:0; height:2px; width:100%;
+  transform:scaleX(0); transform-origin:0 0; z-index:100;
+  background:linear-gradient(90deg, #F3C27D, #FFB88C 45%, #9FCBF5);
+  pointer-events:none;
+}
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed; left:0; right:0; top:0; z-index:90;
+  transition:background .45s ease, box-shadow .45s ease, backdrop-filter .45s ease;
+}
+.nav.scrolled{
+  background:rgba(255,249,240,.72);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  box-shadow:0 1px 0 rgba(51,40,31,.07);
+}
+.nav-inner{
+  max-width:1180px; margin:0 auto; padding:16px 28px;
+  display:flex; align-items:center; gap:28px;
+}
+.brand{
+  font-family:var(--serif); font-size:24px; font-weight:600; letter-spacing:.16em;
+  text-decoration:none; line-height:1;
+}
+.nav-links{display:flex; gap:26px; margin-left:auto}
+.nav-links a{
+  text-decoration:none; font-size:14px; font-weight:500; color:var(--ink);
+  opacity:.72; transition:opacity .25s ease; position:relative;
+}
+.nav-links a::after{
+  content:""; position:absolute; left:0; right:0; bottom:-5px; height:1px;
+  background:var(--gold); transform:scaleX(0); transform-origin:0 50%;
+  transition:transform .45s cubic-bezier(.22,.8,.26,1);
+}
+.nav-links a:hover{opacity:1}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{
+  font-size:14px; font-weight:600; text-decoration:none; color:var(--ink);
+  border:1px solid rgba(51,40,31,.28); border-radius:999px;
+  padding:9px 18px; transition:background .3s ease, border-color .3s ease;
+}
+.nav-cta:hover{background:rgba(255,255,255,.7); border-color:rgba(51,40,31,.5)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative; min-height:100svh; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+  background:
+    radial-gradient(90% 52% at 50% 100%, rgba(255,206,142,.85) 0%, rgba(255,216,160,.42) 40%, rgba(255,220,170,0) 72%),
+    linear-gradient(180deg, #A8C8EC 0%, #C5D8F0 14%, #E8DDE8 32%, #FBDCD2 50%, #FFE0BC 68%, #FFE9C6 82%, #FFF4E2 100%);
+  isolation:isolate;
+}
+.sun-layer{position:absolute; inset:0; pointer-events:none; will-change:transform; z-index:0}
+.sun-wrap{
+  position:absolute; left:50%; bottom:-11vmin; width:56vmin; height:56vmin; margin-left:-28vmin;
+  transform:translateY(62vh); opacity:0; will-change:transform;
+}
+body.ready .sun-wrap{
+  transform:translateY(0); opacity:1;
+  transition:transform 3.1s cubic-bezier(.16,.84,.24,1) .1s, opacity 1.6s ease .1s;
+}
+.sun-glow{
+  position:absolute; inset:-95%;
+  background:radial-gradient(closest-side, rgba(255,244,214,.98) 0%, rgba(255,222,170,.8) 22%, rgba(255,196,128,.5) 44%, rgba(255,168,96,.24) 64%, rgba(255,160,90,0) 82%);
+  filter:blur(4px);
+}
+.sun-ray{position:absolute; inset:-170%; border-radius:50%; pointer-events:none}
+.sun-ray-a{
+  background:repeating-conic-gradient(from 0deg, rgba(255,238,200,.62) 0deg 2deg, rgba(255,238,200,0) 2deg 10deg);
+  -webkit-mask-image:radial-gradient(closest-side, rgba(0,0,0,0) 16%, rgba(0,0,0,.95) 21%, rgba(0,0,0,.5) 44%, transparent 70%);
+  mask-image:radial-gradient(closest-side, rgba(0,0,0,0) 16%, rgba(0,0,0,.95) 21%, rgba(0,0,0,.5) 44%, transparent 70%);
+  filter:blur(2.5px);
+  opacity:.9;
+  animation:spin 170s linear infinite;
+}
+.sun-ray-b{
+  background:repeating-conic-gradient(from 9deg, rgba(255,224,175,.4) 0deg 6.5deg, rgba(255,224,175,0) 6.5deg 27deg);
+  -webkit-mask-image:radial-gradient(closest-side, rgba(0,0,0,0) 15%, rgba(0,0,0,.9) 20%, rgba(0,0,0,.36) 52%, transparent 76%);
+  mask-image:radial-gradient(closest-side, rgba(0,0,0,0) 15%, rgba(0,0,0,.9) 20%, rgba(0,0,0,.36) 52%, transparent 76%);
+  filter:blur(7px);
+  opacity:.72;
+  animation:spin 280s linear infinite reverse;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sun-disc{
+  position:absolute; left:50%; top:50%; width:38vmin; height:38vmin; margin:-19vmin 0 0 -19vmin;
+  border-radius:50%;
+  background:radial-gradient(circle at 50% 44%, #FFFDF4 0%, #FFF8D8 22%, #FFEBA8 44%, #FFD577 66%, #FFB94F 86%, #FFA53C 100%);
+  box-shadow:
+    0 0 0 1px rgba(255,196,118,.85),
+    0 0 30px 6px rgba(255,240,200,.95),
+    0 0 110px 36px rgba(255,196,116,.75),
+    0 0 280px 100px rgba(255,162,84,.48);
+}
+.sun-disc::before{
+  content:""; position:absolute; inset:0; border-radius:50%;
+  background:radial-gradient(circle at 50% 42%, rgba(255,255,255,.95) 0%, rgba(255,250,226,.62) 34%, rgba(255,235,182,0) 60%);
+}
+.sun-disc::after{
+  content:""; position:absolute; inset:0; border-radius:50%;
+  box-shadow:inset 0 0 5.5vmin rgba(255,150,62,.4), inset 0 0 1.2vmin rgba(255,138,56,.55);
+}
+.sun-streak{
+  position:absolute; left:50%; top:50%; width:160vmin; height:1.5px; margin-top:-.75px; transform:translateX(-50%);
+  background:linear-gradient(90deg, rgba(255,236,200,0), rgba(255,244,216,.85) 28%, #fff 50%, rgba(255,244,216,.85) 72%, rgba(255,236,200,0));
+  filter:blur(1px);
+  opacity:.85;
+}
+.hero-haze{
+  position:absolute; left:0; right:0; bottom:0; height:17vh; z-index:1; pointer-events:none;
+  background:linear-gradient(to top, rgba(255,250,240,.88) 0%, rgba(255,248,236,.55) 30%, rgba(255,240,220,.18) 62%, rgba(255,240,220,0) 100%);
+}
+.horizon-line{
+  position:absolute; left:0; right:0; bottom:7vh; height:1px; z-index:1; pointer-events:none;
+  background:linear-gradient(90deg, rgba(255,236,206,0), rgba(255,246,224,.85) 50%, rgba(255,236,206,0));
+  filter:blur(.6px);
+  opacity:.7;
+}
+.cloud{
+  position:absolute; z-index:1; border-radius:50%; pointer-events:none;
+  background:radial-gradient(closest-side, rgba(255,255,255,.85), rgba(255,255,255,0));
+  filter:blur(18px);
+}
+.c1{width:46vw; height:15vw; left:-10vw; top:16%; animation:drift1 90s ease-in-out infinite alternate}
+.c2{width:38vw; height:12vw; right:-8vw; top:24%; animation:drift2 110s ease-in-out infinite alternate}
+.c3{width:56vw; height:16vw; left:22%; top:8%; opacity:.6; animation:drift1 130s ease-in-out infinite alternate}
+@keyframes drift1{from{transform:translateX(0)} to{transform:translateX(9vw)}}
+@keyframes drift2{from{transform:translateX(0)} to{transform:translateX(-10vw)}}
+
+.hero-inner{
+  position:relative; z-index:2; text-align:center;
+  padding:110px 24px 90px; max-width:1000px;
+}
+.eyebrow{
+  font-size:12px; letter-spacing:.26em; text-transform:uppercase;
+  color:rgba(51,40,31,.66); font-weight:600; margin:0 0 10px;
+}
+.hero-title{
+  font-family:var(--serif); font-weight:500;
+  font-size:clamp(88px, 19.5vw, 296px);
+  line-height:.82; letter-spacing:.045em;
+  margin:0 0 18px; color:var(--ink);
+  transform:perspective(1400px) rotateX(7deg);
+  transform-origin:50% 100%;
+  transition:transform .5s cubic-bezier(.22,.8,.26,1);
+}
+.hero-title .l{
+  display:inline-block; position:relative;
+  padding:.16em 0 .22em; margin:-.16em 0 -.22em;
+  color:transparent; -webkit-text-fill-color:transparent;
+  text-shadow:none;
+  opacity:0; transform:translateY(.4em) rotate(2.5deg);
+  filter:blur(14px); will-change:transform, opacity, filter;
+}
+.hero-title .l::before,
+.hero-title .l::after{
+  content:attr(data-ch);
+  position:absolute; left:0; top:0; width:100%;
+  padding:.16em 0 .22em;
+  line-height:inherit; letter-spacing:inherit; font:inherit;
+  text-align:left; pointer-events:none;
+}
+.hero-title .l::before{
+  z-index:0;
+  color:transparent; -webkit-text-fill-color:transparent;
+  text-shadow:var(--ts, 0 12px 0 #6f5238, 0 22px 26px rgba(105,65,30,.42), 0 3px 46px rgba(255,255,255,.55));
+}
+.hero-title .l::after{
+  z-index:1; text-shadow:none;
+  background:
+    radial-gradient(70% 55% at 30% 24%, rgba(255,246,225,.38) 0%, rgba(255,246,225,0) 70%),
+    linear-gradient(180deg,
+      #a68b6e 20%, #7c6349 24%, #4d3a2a 29%,
+      #2c2017 40%, #221810 52%,
+      #2e2015 62%, #4f341d 69%,
+      #8e5c2f 73%, #d39752 75.5%, #f6c57a 77.5%, #c98c4f 80%);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent;
+}
+body.ready .hero-title .l{
+  opacity:1; transform:none; filter:blur(0);
+  transition:
+    opacity 1.4s cubic-bezier(.16,.84,.24,1) calc(.3s + var(--i) * .12s),
+    transform 1.4s cubic-bezier(.16,.84,.24,1) calc(.3s + var(--i) * .12s),
+    filter 1.4s ease calc(.3s + var(--i) * .12s);
+}
+.hero-sub{
+  font-family:var(--serif); font-style:italic; font-weight:400;
+  font-size:clamp(22px, 3.4vw, 40px); line-height:1.2; margin:0 0 14px;
+  color:#4A3A2D;
+}
+.hero-lead{
+  max-width:560px; margin:0 auto 30px; font-size:16.5px; color:#5C4C3D;
+}
+.hero-actions{display:flex; gap:14px; justify-content:center; flex-wrap:wrap}
+.btn{
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:var(--sans); font-weight:600; font-size:15px;
+  padding:15px 28px; border-radius:999px; text-decoration:none; cursor:pointer;
+  transition:transform .35s cubic-bezier(.22,.8,.26,1), box-shadow .35s ease, background .35s ease, border-color .35s ease;
+}
+.btn-primary{
+  color:#FFF9EF; background:#33281F;
+  box-shadow:0 12px 32px rgba(51,40,31,.22), inset 0 1px 0 rgba(255,255,255,.14);
+}
+.btn-primary:hover{transform:translateY(-2px); box-shadow:0 18px 40px rgba(51,40,31,.28)}
+.btn-ghost{
+  color:var(--ink); background:rgba(255,255,255,.42);
+  border:1px solid rgba(51,40,31,.28);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+}
+.btn-ghost:hover{background:rgba(255,255,255,.82); transform:translateY(-2px)}
+.scroll-hint{
+  position:absolute; left:50%; bottom:22px; transform:translateX(-50%);
+  z-index:2; font-size:11px; letter-spacing:.28em; text-transform:uppercase;
+  color:rgba(51,40,31,.55); display:flex; flex-direction:column; align-items:center; gap:8px;
+  text-decoration:none;
+}
+.scroll-hint i{
+  display:block; width:1px; height:38px;
+  background:linear-gradient(180deg, rgba(51,40,31,.55), rgba(51,40,31,0));
+  animation:hint 2.4s ease-in-out infinite; transform-origin:top;
+}
+@keyframes hint{0%,100%{transform:scaleY(.35); opacity:.4} 50%{transform:scaleY(1); opacity:1}}
+
+/* ---------- ribbon: лента живых работ ---------- */
+.ribbon{
+  position:relative; overflow:hidden; padding:24px 0 30px;
+  background:linear-gradient(180deg, #FFF8EC 0%, #FFF1DE 100%);
+  border-top:1px solid rgba(51,40,31,.07);
+  border-bottom:1px solid rgba(51,40,31,.07);
+}
+.ribbon-head{
+  display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap;
+  padding:0 20px; margin-bottom:18px;
+  font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:600; color:#9A7854;
+}
+.ribbon-head i{font-style:normal; color:var(--gold); font-size:10px}
+.ribbon-view{
+  overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image:linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+.ribbon-track{
+  display:flex; align-items:stretch; gap:18px; width:max-content; padding:4px 9px;
+  animation:marq 52s linear infinite;
+  will-change:transform;
+}
+.ribbon-view:hover .ribbon-track{animation-play-state:paused}
+.ribbon-track:focus-within{animation-play-state:paused}
+.r-shot{
+  position:relative; display:flex; flex-direction:column; flex:0 0 auto;
+  width:clamp(230px, 23vw, 320px);
+  text-decoration:none; color:inherit;
+  border-radius:16px; overflow:hidden;
+  background:#fff; border:1px solid rgba(51,40,31,.11);
+  box-shadow:0 12px 30px rgba(150,110,70,.13);
+  transition:transform .45s cubic-bezier(.22,.8,.26,1), box-shadow .45s ease, border-color .45s ease;
+}
+.r-shot:hover{transform:translateY(-5px); box-shadow:0 24px 46px rgba(150,110,70,.22); border-color:rgba(231,165,90,.55)}
+.r-top{
+  display:flex; align-items:center; gap:5px; padding:8px 11px;
+  background:#FFF9F1; border-bottom:1px solid rgba(51,40,31,.08);
+}
+.r-top i{width:7px; height:7px; border-radius:50%; display:block; flex:0 0 auto; background:#EBD2B6}
+.r-top i:nth-child(1){background:#EDB5A2}
+.r-top i:nth-child(2){background:#F2D08F}
+.r-top i:nth-child(3){background:#C8DDBF}
+.r-top em{
+  font-style:normal; font-size:9.5px; letter-spacing:.02em; color:#A08D78;
+  margin-left:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.r-shot img{width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; object-position:top center; display:block; background:#F2E8DA}
+.r-cap{
+  display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+  padding:11px 13px 12px; background:#fff;
+}
+.r-cap b{font-family:var(--serif); font-size:20px; font-weight:500; line-height:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.r-cap span{font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; font-weight:600; color:#A1825F; white-space:nowrap; flex:0 0 auto}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){
+  .ribbon-track{animation:none}
+  .ribbon-view{overflow-x:auto}
+}
+
+/* ---------- sections ---------- */
+.section{position:relative; padding:96px 28px; max-width:1180px; margin:0 auto}
+.section-head{margin-bottom:40px}
+
+/* ---------- фоны секций: рассветная гамма ---------- */
+.section, .contact-section{position:relative; isolation:isolate}
+.section::before, .contact-section::before{
+  content:""; position:absolute; left:50%; top:0; bottom:0; width:100vw; margin-left:-50vw;
+  z-index:-2; pointer-events:none;
+}
+.section::after, .contact-section::after{
+  content:""; position:absolute; z-index:-1; pointer-events:none; border-radius:50%;
+}
+
+/* 01 — Цена: тёплое утро, солнце справа сверху */
+#price::before{
+  background:
+    radial-gradient(52% 42% at 88% 4%, rgba(255,205,135,.62) 0%, rgba(255,214,150,.3) 38%, rgba(255,224,170,0) 70%),
+    radial-gradient(60% 50% at 6% 96%, rgba(255,236,214,.9) 0%, rgba(255,236,214,0) 70%),
+    linear-gradient(180deg, #FFF3E3 0%, #FFE9D0 48%, #FFF2E2 100%);
+}
+#price::after{
+  right:-16vw; top:-18vw; width:42vw; height:42vw;
+  background:radial-gradient(circle at 50% 50%, rgba(255,246,220,.85) 0%, rgba(255,222,160,.55) 32%, rgba(255,206,140,.22) 52%, rgba(255,206,140,0) 70%);
+  filter:blur(2px);
+}
+
+/* 02 — Работы: ясное утро, прохладный сиреневый верх, тёплый низ */
+#works::before{
+  background:
+    radial-gradient(48% 38% at 10% 4%, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 65%),
+    radial-gradient(50% 42% at 92% 100%, rgba(255,214,160,.5) 0%, rgba(255,214,160,0) 70%),
+    linear-gradient(180deg, #FFF2E2 0%, #EEF3FA 16%, #F4EEF3 50%, #FFF0DE 100%);
+}
+#works::after{
+  left:-12vw; bottom:-22vw; width:46vw; height:46vw;
+  background:radial-gradient(circle at 50% 50%, rgba(255,250,236,.9) 0%, rgba(255,236,200,.5) 36%, rgba(255,220,170,.16) 56%, rgba(255,220,170,0) 72%);
+  filter:blur(2px);
+}
+
+/* 03 — Как это работает: золотой час, солнце у горизонта */
+#how::before{
+  background:
+    radial-gradient(70% 45% at 50% 108%, rgba(255,196,130,.75) 0%, rgba(255,208,150,.4) 42%, rgba(255,222,180,0) 72%),
+    linear-gradient(180deg, #FFF1E0 0%, #FFE3C6 46%, #FFD8B4 100%);
+}
+#how::after{
+  left:50%; bottom:-30vw; width:64vw; height:64vw; margin-left:-32vw;
+  background:radial-gradient(circle at 50% 50%, rgba(255,252,240,.95) 0%, rgba(255,236,190,.75) 24%, rgba(255,208,130,.42) 46%, rgba(255,190,110,.14) 62%, rgba(255,190,110,0) 76%);
+  filter:blur(3px);
+}
+#price .sec-lead, #price .small-note{color:#75604A}
+#how .sec-lead{color:#6A5442}
+
+/* 04 — Контакт: закат, тёплый низ переходит в кремовый */
+.contact-section::before{
+  background:
+    radial-gradient(60% 45% at 50% 110%, rgba(255,190,140,.6) 0%, rgba(255,204,160,.34) 42%, rgba(255,214,180,0) 74%),
+    linear-gradient(180deg, #FFD8B4 0%, #FFD9C2 32%, #F7E2DE 68%, #FFF6EC 100%);
+}
+.contact-section::after{
+  right:-14vw; top:28%; width:34vw; height:34vw;
+  background:radial-gradient(circle at 50% 50%, rgba(255,246,225,.8) 0%, rgba(255,214,160,.45) 38%, rgba(255,190,120,.14) 60%, rgba(255,190,120,0) 76%);
+  filter:blur(3px);
+}
+.contact-section .sec-lead{color:#725C4C}
+footer{background:linear-gradient(180deg, #FFF6EC 0%, #FFFBF4 100%)}
+.sec-no{
+  font-size:12px; letter-spacing:.26em; text-transform:uppercase; font-weight:600;
+  color:#B08A5E; margin:0 0 12px;
+}
+.sec-title{
+  font-family:var(--serif); font-weight:400; font-size:clamp(38px, 5.4vw, 64px);
+  line-height:1.02; margin:0 0 14px; letter-spacing:.01em;
+}
+.sec-lead{margin:0; color:var(--muted); max-width:640px; font-size:16px}
+
+/* reveal */
+.reveal{opacity:0; transform:translateY(28px); filter:blur(6px);
+  transition:opacity .95s cubic-bezier(.16,.84,.24,1), transform .95s cubic-bezier(.16,.84,.24,1), filter .95s ease;
+  transition-delay:var(--d, 0s);
+}
+.reveal.in{opacity:1; transform:none; filter:blur(0)}
+
+/* ---------- price ---------- */
+.price-banner{
+  display:flex; align-items:baseline; flex-wrap:wrap; gap:8px 22px;
+  padding:26px 30px; margin:0 0 26px;
+  border-radius:24px; border:1px solid rgba(231,165,90,.42);
+  background:linear-gradient(135deg, rgba(255,241,220,.95), rgba(255,250,240,.85) 55%, rgba(231,240,251,.65));
+  box-shadow:0 18px 50px rgba(200,150,90,.12);
+}
+.price-main{font-family:var(--serif); font-size:clamp(40px, 5.2vw, 66px); line-height:1; letter-spacing:.01em}
+.price-main b{font-weight:500}
+.price-rest{font-size:15px; color:#6B5847}
+.price-rest b{font-weight:600; color:var(--ink)}
+
+.grid-4{display:grid; grid-template-columns:repeat(4, 1fr); gap:16px}
+.card{
+  background:rgba(255,255,255,.62); border:1px solid rgba(51,40,31,.09);
+  border-radius:22px; padding:24px 22px 22px;
+  box-shadow:0 10px 30px rgba(180,140,95,.07);
+  transition:transform .45s cubic-bezier(.22,.8,.26,1), box-shadow .45s ease, background .45s ease, border-color .45s ease;
+}
+.card:hover{
+  transform:translateY(-5px); background:rgba(255,255,255,.9);
+  box-shadow:0 22px 46px rgba(180,140,95,.16); border-color:rgba(231,165,90,.45);
+}
+.card-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px}
+.num{font-family:var(--serif); font-size:22px; color:#C99B63}
+.tag{
+  font-size:11px; letter-spacing:.2em; text-transform:uppercase; font-weight:600;
+  color:#9A7854; background:#FFF3E2; border:1px solid rgba(231,165,90,.3);
+  border-radius:999px; padding:4px 11px;
+}
+.card h3{font-family:var(--serif); font-size:25px; font-weight:500; margin:0 0 8px; line-height:1.1}
+.card p{margin:0; font-size:13.5px; color:#6D5C4B; line-height:1.55}
+.small-note{margin:20px 0 0; font-size:13px; color:var(--muted)}
+
+/* ---------- works ---------- */
+.works-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px}
+.work{
+  position:relative; display:flex; flex-direction:column; min-height:200px;
+  text-decoration:none; color:inherit; padding:24px 22px;
+  border-radius:22px; border:1px solid rgba(51,40,31,.09);
+  background:rgba(255,255,255,.6);
+  box-shadow:0 10px 30px rgba(180,140,95,.06);
+  overflow:hidden;
+  transition:transform .45s cubic-bezier(.22,.8,.26,1), box-shadow .45s ease, border-color .45s ease;
+}
+.work::before{
+  content:""; position:absolute; inset:0; opacity:0; pointer-events:none;
+  background:linear-gradient(150deg, rgba(255,226,190,.55), rgba(255,255,255,0) 55%, rgba(207,228,248,.45));
+  transition:opacity .5s ease;
+}
+.work:hover{transform:translateY(-5px); box-shadow:0 24px 48px rgba(180,140,95,.17); border-color:rgba(231,165,90,.45)}
+.work:hover::before{opacity:1}
+.work > *{position:relative; z-index:1}
+.work-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:16px}
+.work-niche{font-size:11px; letter-spacing:.2em; text-transform:uppercase; font-weight:600; color:#A1825F}
+.work-arrow{font-size:18px; color:#B59572; transition:transform .4s cubic-bezier(.22,.8,.26,1)}
+.work:hover .work-arrow{transform:translate(3px, -3px); color:var(--ink)}
+.work-name{font-family:var(--serif); font-size:31px; font-weight:500; margin:0 0 8px; line-height:1.05}
+.work-desc{margin:0 0 16px; font-size:13.5px; color:#6D5C4B; line-height:1.55}
+.work-link{
+  margin-top:auto; font-size:13px; font-weight:600; color:#8D6A42;
+  display:inline-flex; align-items:center; gap:6px;
+}
+.archive{
+  margin-top:22px; display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px;
+  font-size:13px; color:#6D5C4B;
+}
+.archive-label{font-size:11px; letter-spacing:.2em; text-transform:uppercase; font-weight:600; color:#A1825F; margin-right:4px}
+.archive a{
+  text-decoration:none; padding:6px 13px; border-radius:999px;
+  border:1px solid rgba(51,40,31,.14); background:rgba(255,255,255,.55);
+  transition:border-color .3s ease, background .3s ease, transform .3s ease;
+}
+.archive a:hover{border-color:rgba(231,165,90,.6); background:#FFF3E2; transform:translateY(-1px)}
+
+/* ---------- how ---------- */
+.how-wrap{display:grid; gap:16px}
+.steps{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px}
+.step{
+  border-radius:22px; padding:26px 24px;
+  border:1px solid rgba(51,40,31,.09); background:rgba(255,255,255,.58);
+}
+.step .num{font-size:44px; line-height:1; margin-bottom:14px; display:block}
+.step h3{font-family:var(--serif); font-size:28px; font-weight:500; margin:0 0 8px; line-height:1.08}
+.step p{margin:0; font-size:13.5px; color:#6D5C4B}
+.stats-row{
+  display:grid; grid-template-columns:repeat(3, 1fr); gap:16px;
+}
+.stat{
+  border-radius:22px; padding:22px 24px; border:1px solid rgba(231,165,90,.3);
+  background:linear-gradient(135deg, rgba(255,243,226,.9), rgba(255,250,242,.9));
+  display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;
+}
+.stat b{font-family:var(--serif); font-size:clamp(34px, 4vw, 50px); font-weight:500; line-height:1}
+.stat span{font-size:13px; color:#7A6651; max-width:230px}
+.principles{display:grid; grid-template-columns:repeat(2, 1fr); gap:14px 26px; margin-top:6px}
+.principle{display:flex; gap:14px; align-items:flex-start; padding:16px 2px; border-top:1px solid rgba(51,40,31,.1)}
+.principle .num{font-size:19px; flex:0 0 30px; padding-top:2px}
+.principle h4{font-family:var(--serif); font-size:23px; font-weight:500; margin:0 0 4px; line-height:1.1}
+.principle p{margin:0; font-size:13px; color:#6D5C4B}
+
+/* ---------- contact ---------- */
+.contact-section{
+  padding:96px 28px 70px; max-width:1180px; margin:0 auto;
+}
+.contact-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:16px; margin-top:30px}
+.person{
+  border-radius:26px; padding:30px 28px; border:1px solid rgba(51,40,31,.09);
+  background:linear-gradient(160deg, rgba(255,255,255,.78), rgba(255,246,232,.66));
+  box-shadow:0 16px 42px rgba(180,140,95,.08);
+}
+.person .role{font-size:11px; letter-spacing:.22em; text-transform:uppercase; font-weight:600; color:#A1825F; margin-bottom:6px}
+.person h3{font-family:var(--serif); font-size:40px; font-weight:500; margin:0 0 6px; line-height:1}
+.person .about{margin:0 0 20px; font-size:13.5px; color:#6D5C4B}
+.person .links{display:flex; flex-wrap:wrap; gap:8px 10px}
+.person .links a{
+  text-decoration:none; font-size:13.5px; font-weight:600; color:#4B3A2A;
+  padding:9px 16px; border-radius:999px; border:1px solid rgba(51,40,31,.16);
+  background:rgba(255,255,255,.6);
+  transition:background .3s ease, border-color .3s ease, transform .3s ease;
+}
+.person .links a:hover{background:#FFF0DC; border-color:rgba(231,165,90,.6); transform:translateY(-1px)}
+.person .links a em{font-style:normal; font-weight:400; color:var(--muted); margin-left:4px}
+
+footer{
+  padding:28px 28px 36px; text-align:center; font-size:12.5px; color:var(--muted);
+  border-top:1px solid rgba(51,40,31,.08);
+}
+footer b{font-family:var(--serif); font-weight:600; letter-spacing:.14em; font-size:15px; color:var(--ink); font-style:normal}
+
+@media (max-width: 1000px){
+  .grid-4{grid-template-columns:repeat(2, 1fr)}
+  .works-grid{grid-template-columns:repeat(2, 1fr)}
+  .steps{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:1fr}
+}
+@media (max-width: 760px){
+  .nav-links{display:none}
+  .nav-inner{padding:14px 20px}
+  .section{padding:70px 20px}
+  .contact-section{padding:70px 20px 56px}
+  .contact-grid{grid-template-columns:1fr}
+  .principles{grid-template-columns:1fr}
+  .hero-inner{padding:96px 20px 88px}
+  .hero-lead{font-size:15px}
+  .btn{padding:14px 24px; font-size:14.5px}
+  .price-banner{padding:22px 20px}
+}
+@media (max-width: 560px){
+  .grid-4{grid-template-columns:1fr}
+  .works-grid{grid-template-columns:1fr}
+  .work{min-height:0}
+  .person h3{font-size:34px}
+}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">LUVA</a>
+    <nav class="nav-links" aria-label="Навигация">
+      <a href="#price">Цена</a>
+      <a href="#works">Работы</a>
+      <a href="#how">Как это работает</a>
+      <a href="#contact">Контакт</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Написать</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="sun-layer" aria-hidden="true">
+      <div class="sun-wrap">
+        <div class="sun-glow"></div>
+        <div class="sun-ray sun-ray-a"></div>
+        <div class="sun-ray sun-ray-b"></div>
+        <div class="sun-streak"></div>
+        <div class="sun-disc"></div>
+      </div>
+    </div>
+    <div class="cloud c1" aria-hidden="true"></div>
+    <div class="cloud c2" aria-hidden="true"></div>
+    <div class="cloud c3" aria-hidden="true"></div>
+    <div class="horizon-line" aria-hidden="true"></div>
+    <div class="hero-haze" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <p class="eyebrow">Красноярск · студия сайтов для малого бизнеса</p>
+      <h1 class="hero-title" aria-label="LUVA">
+        <span class="l" style="--i:0" data-ch="L">L</span><span class="l" style="--i:1" data-ch="U">U</span><span class="l" style="--i:2" data-ch="V">V</span><span class="l" style="--i:3" data-ch="A">A</span>
+      </h1>
+      <p class="hero-sub">сайты для малого бизнеса · за 2 дня</p>
+      <p class="hero-lead">Сайт с услугами, ценами и заявкой — чтобы клиент с телефона сразу мог вам позвонить или написать. 15 000 ₽, без предоплаты.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#works">Посмотреть работы</a>
+        <a class="btn btn-ghost" href="#contact">Обсудить сайт</a>
+      </div>
+    </div>
+
+    <a class="scroll-hint" href="#price" aria-label="Листать вниз">
+      <span>листай — тут коротко</span>
+      <i></i>
+    </a>
+  </section>
+
+  <section class="ribbon" aria-label="Сделанные сайты — можно открыть">
+    <div class="ribbon-head"><span>Сделано в LUVA</span><i>✦</i><span>живые сайты — нажми на любой</span></div>
+    <div class="ribbon-view">
+      <div class="ribbon-track">
+        <a class="r-shot" href="https://wyhahx.github.io/potolki/" target="_blank" rel="noopener">
+          <span class="r-top"><i></i><i></i><i></i><em>wyhahx.github.io/potolki</em></span>
+          <img src="img/works/potolki.jpg" alt="Сайт ПОТОЛОК35 — натяжные потолки" width="640" height="400" loading="lazy">
+          <span class="r-cap"><b>ПОТОЛОК35</b><span>потолки</span></span>
+        </a>
+        <a class="r-shot" href="https://wyhahx.github.io/stroybaza/" target="_blank" rel="noopener">
+          <span class="r-top"><i></i><i></i><i></i><em>wyhahx.github.io/stroybaza</em></span>
+          <img src="img/works/stroybaza.jpg" alt="Сайт Стройбаза — ремонт квартир" width="640" height="400" loading="lazy">
+          <span class="r-cap"><b>Стройбаза</b><span>ремонт</span></span>
+        </a>
+        <a class="r-shot" href="https://wyhahx.github.io/barbershop-demo/" target="_blank" rel="noopener">
+          <span class="r-top"><i></i><i></i><i></i><em>wyhahx.github.io/barbershop</em></span>
+          <img src="img/works/barbershop.jpg" alt="Сайт Wagner Cut — барбершоп" width="640" height="400" loading="lazy">
+          <span class="r-cap"><b>Wagner Cut</b><span>барбершоп</span></span>
+        </a>
+        <a class="r-shot" href="https://wyhahx.github.io/crystal-cleaning/" target="_blank" rel="noopener">
+          <span class="r-top"><i></i><i></i><i></i><em>wyhahx.github.io/crystal-cleaning</em></span>
+          <img src="img/works/crystal.jpg" alt="Сайт Кристал Клининг — уборка" width="640" height="400" loading="lazy">
+          <span class="r-cap"><b>Кристал Клининг</b><span>клининг</span></span>
+        </a>
+        <a class="r-shot" href="https://wyhahx.github.io/atelier-demo/" target="_blank" rel="noopener">
+          <span class="r-top"><i></i><i></i><i></i><em>wyhahx.github.io/atelier</em></span>
+          <img src="img/works/atelier.jpg" alt="Сайт ЛИНИЯ — ателье" width="640" height="400" loading="lazy">
+          <span class="r-cap"><b>ЛИНИЯ</b><span>ателье</span></span>
+        </a>
+        <a class="r-shot" href="https://wyhahx.github.io/dizayn-proekt/" target="_blank" rel="noopener">
+          <span class="r-top"><i></i><i></i><i></i><em>wyhahx.github.io/dizayn-proekt</em></span>
+          <img src="img/works/dizayn.jpg" alt="Сайт Квартира 68 м² — дизайн-проект" width="640" height="400" loading="lazy">
+          <span class="r-cap"><b>Квартира 68 м²</b><span>дизайн</span></span>
+        </a>
+        <a class="r-shot" href="https://wyhahx.github.io/potolki/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+          <span class="r-top"><i></i><i></i><i></i><em>wyhahx.github.io/potolki</em></span>
+          <img src="img/works/potolki.jpg" alt="" width="640" height="400" loading="lazy">
+          <span class="r-cap"><b>ПОТОЛОК35</b><span>потолки</span></span>
+        </a>
+        <a class="r-shot" href="https://wyhahx.github.io/stroybaza/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+          <span class="r-top"><i></i><i></i><i></i><em>wyhahx.github.io/stroybaza</em></span>
+          <img src="img/works/stroybaza.jpg" alt="" width="640" height="400" loading="lazy">
+          <span class="r-cap"><b>Стройбаза</b><span>ремонт</span></span>
+        </a>
+        <a class="r-shot" href="https://wyhahx.github.io/barbershop-demo/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+          <span class="r-top"><i></i><i></i><i></i><em>wyhahx.github.io/barbershop</em></span>
+          <img src="img/works/barbershop.jpg" alt="" width="640" height="400" loading="lazy">
+          <span class="r-cap"><b>Wagner Cut</b><span>барбершоп</span></span>
+        </a>
+        <a class="r-shot" href="https://wyhahx.github.io/crystal-cleaning/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+          <span class="r-top"><i></i><i></i><i></i><em>wyhahx.github.io/crystal-cleaning</em></span>
+          <img src="img/works/crystal.jpg" alt="" width="640" height="400" loading="lazy">
+          <span class="r-cap"><b>Кристал Клининг</b><span>клининг</span></span>
+        </a>
+        <a class="r-shot" href="https://wyhahx.github.io/atelier-demo/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+          <span class="r-top"><i></i><i></i><i></i><em>wyhahx.github.io/atelier</em></span>
+          <img src="img/works/atelier.jpg" alt="" width="640" height="400" loading="lazy">
+          <span class="r-cap"><b>ЛИНИЯ</b><span>ателье</span></span>
+        </a>
+        <a class="r-shot" href="https://wyhahx.github.io/dizayn-proekt/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+          <span class="r-top"><i></i><i></i><i></i><em>wyhahx.github.io/dizayn-proekt</em></span>
+          <img src="img/works/dizayn.jpg" alt="" width="640" height="400" loading="lazy">
+          <span class="r-cap"><b>Квартира 68 м²</b><span>дизайн</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="price">
+    <div class="section-head reveal">
+      <p class="sec-no">01 — Цена и что входит</p>
+      <h2 class="sec-title">Одна цена. Всё включено.</h2>
+      <p class="sec-lead">Сначала делаем и показываем — платите, когда посмотрите.</p>
+    </div>
+
+    <div class="price-banner reveal">
+      <div class="price-main"><b>15 000 ₽</b></div>
+      <div class="price-rest"><b>2 дня</b> · <b>без предоплаты</b> · сайт с услугами, ценами и заявкой</div>
+    </div>
+
+    <div class="grid-4">
+      <article class="card reveal" style="--d:.0s">
+        <div class="card-top"><span class="num">01</span><span class="tag">Текст</span></div>
+        <h3>Структура и копирайт</h3>
+        <p>Разбираем, что вы продаёте, и пишем текст: услуги, цены, ответы на частые вопросы. Простыми словами.</p>
+      </article>
+      <article class="card reveal" style="--d:.08s">
+        <div class="card-top"><span class="num">02</span><span class="tag">Дизайн</span></div>
+        <h3>Страница и вёрстка</h3>
+        <p>Дизайн под ваш бизнес и вёрстка, которая нормально открывается с телефона: цены и кнопка звонка на виду.</p>
+      </article>
+      <article class="card reveal" style="--d:.16s">
+        <div class="card-top"><span class="num">03</span><span class="tag">Запуск</span></div>
+        <h3>Публикация и ссылка</h3>
+        <p>Выкладываем сайт в интернет и присылаем готовую ссылку. Её можно сразу отправить клиенту.</p>
+      </article>
+      <article class="card reveal" style="--d:.24s">
+        <div class="card-top"><span class="num">04</span><span class="tag">Ваше</span></div>
+        <h3>Исходник и правки</h3>
+        <p>Отдаём исходник: цены и тексты сможете менять сами. Правки в процессе включены — правим, пока не станет вашим.</p>
+      </article>
+    </div>
+
+    <p class="small-note reveal">Фото — ваши: подскажем, как снять на телефон, и обработаем. Домен и хостинг оформляются на вас и оплачиваются по тарифу — поможем подключить.</p>
+  </section>
+
+  <section class="section" id="works">
+    <div class="section-head reveal">
+      <p class="sec-no">02 — Портфолио</p>
+      <h2 class="sec-title">Работы, которые можно открыть</h2>
+      <p class="sec-lead">6 избранных · ещё 9 в архиве. Все — живые сайты.</p>
+    </div>
+
+    <div class="works-grid">
+      <a class="work reveal" style="--d:.0s" href="https://wyhahx.github.io/potolki/" target="_blank" rel="noopener">
+        <div class="work-top"><span class="work-niche">Натяжные потолки</span><span class="work-arrow">↗</span></div>
+        <h3 class="work-name">ПОТОЛОК35</h3>
+        <p class="work-desc">Цены за м², расчёт стоимости, примеры работ и запись на бесплатный замер.</p>
+        <span class="work-link">Открыть</span>
+      </a>
+      <a class="work reveal" style="--d:.08s" href="https://wyhahx.github.io/stroybaza/" target="_blank" rel="noopener">
+        <div class="work-top"><span class="work-niche">Ремонт квартир</span><span class="work-arrow">↗</span></div>
+        <h3 class="work-name">Стройбаза</h3>
+        <p class="work-desc">Ремонт под ключ: смета до начала работ, фиксированная цена в договоре, гарантия 3 года.</p>
+        <span class="work-link">Открыть</span>
+      </a>
+      <a class="work reveal" style="--d:.16s" href="https://wyhahx.github.io/barbershop-demo/" target="_blank" rel="noopener">
+        <div class="work-top"><span class="work-niche">Барбершоп</span><span class="work-arrow">↗</span></div>
+        <h3 class="work-name">Wagner Cut</h3>
+        <p class="work-desc">Тёмная кинетическая вёрстка, услуги с ценами, запись без переписки.</p>
+        <span class="work-link">Открыть</span>
+      </a>
+      <a class="work reveal" style="--d:.0s" href="https://wyhahx.github.io/crystal-cleaning/" target="_blank" rel="noopener">
+        <div class="work-top"><span class="work-niche">Клининг</span><span class="work-arrow">↗</span></div>
+        <h3 class="work-name">Crystal Cleaning</h3>
+        <p class="work-desc">Асимметричный герой, калькулятор по площади, стеклянная подложка.</p>
+        <span class="work-link">Открыть</span>
+      </a>
+      <a class="work reveal" style="--d:.08s" href="https://wyhahx.github.io/atelier-demo/" target="_blank" rel="noopener">
+        <div class="work-top"><span class="work-niche">Ателье</span><span class="work-arrow">↗</span></div>
+        <h3 class="work-name">Линия</h3>
+        <p class="work-desc">Журнальный разворот, крупная антиква, цены на пошив и подгонку.</p>
+        <span class="work-link">Открыть</span>
+      </a>
+      <a class="work reveal" style="--d:.16s" href="https://wyhahx.github.io/dizayn-proekt/" target="_blank" rel="noopener">
+        <div class="work-top"><span class="work-niche">Дизайн-проект</span><span class="work-arrow">↗</span></div>
+        <h3 class="work-name">Квартира 68 м²</h3>
+        <p class="work-desc">Сцены комнат меняются при прокрутке: спальня, кухня, прихожая, детская, ванная.</p>
+        <span class="work-link">Открыть</span>
+      </a>
+    </div>
+
+    <div class="archive reveal">
+      <span class="archive-label">Ещё 9 демо:</span>
+      <a href="https://wyhahx.github.io/furniture-demo/" target="_blank" rel="noopener">Дуб · мебель</a>
+      <a href="https://wyhahx.github.io/flowers-demo/" target="_blank" rel="noopener">Флёр · цветы</a>
+      <a href="https://wyhahx.github.io/stezhok/" target="_blank" rel="noopener">Стёжок · автоателье</a>
+      <a href="https://wyhahx.github.io/magenta-demo/" target="_blank" rel="noopener">Маджента · печати</a>
+      <a href="https://wyhahx.github.io/kids-2/" target="_blank" rel="noopener">Умка · дети</a>
+      <a href="https://wyhahx.github.io/cafe-demo/" target="_blank" rel="noopener">Двенадцать · кофейня</a>
+      <a href="https://wyhahx.github.io/auto-demo/" target="_blank" rel="noopener">ГАРАЖ 24 · автосервис</a>
+      <a href="https://wyhahx.github.io/monada/" target="_blank" rel="noopener">MONADA · салон красоты</a>
+      <a href="https://wyhahx.github.io/ova-nail/" target="_blank" rel="noopener">ОВА · маникюр</a>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="section-head reveal">
+      <p class="sec-no">03 — Как это работает</p>
+      <h2 class="sec-title">Три шага — и сайт у вас</h2>
+      <p class="sec-lead">Коротко: пишете, через 2 дня смотрите готовый сайт, платите, когда всё устроит.</p>
+    </div>
+
+    <div class="how-wrap">
+      <div class="steps">
+        <article class="step reveal" style="--d:.0s">
+          <span class="num">01</span>
+          <h3>Пишете</h3>
+          <p>Созваниваемся или переписываемся: спрашиваю, что вы продаёте и что должно быть на сайте.</p>
+        </article>
+        <article class="step reveal" style="--d:.08s">
+          <span class="num">02</span>
+          <h3>Показываю готовый</h3>
+          <p>Через 2 дня присылаю ссылку на сайт — открывается на телефоне и компьютере. Или собираемся, если удобнее.</p>
+        </article>
+        <article class="step reveal" style="--d:.16s">
+          <span class="num">03</span>
+          <h3>Правим и публикуем</h3>
+          <p>Вносим правки, выкладываем сайт в интернет и отдаём исходник. Платите, когда всё устроит.</p>
+        </article>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat reveal" style="--d:.0s"><b>40+</b><span>сайтов для малого бизнеса: от потолков и ремонта до барбершопа и кофейни</span></div>
+        <div class="stat reveal" style="--d:.08s"><b>2 дня</b><span>от первого разговора до живой ссылки</span></div>
+        <div class="stat reveal" style="--d:.16s"><b>15 000 ₽</b><span>цена известна заранее, без «от» и звёздочек</span></div>
+      </div>
+
+      <div class="principles">
+        <article class="principle reveal">
+          <span class="num">01</span>
+          <div><h4>Цена сразу</h4><p>Стоимость известна заранее. Никаких «зависит от задачи» и счетов задним числом.</p></div>
+        </article>
+        <article class="principle reveal" style="--d:.06s">
+          <span class="num">02</span>
+          <div><h4>Показываем, а не обещаем</h4><p>Первую версию вы видите через день. Не нравится — правим, пока не станет вашим.</p></div>
+        </article>
+        <article class="principle reveal" style="--d:.12s">
+          <span class="num">03</span>
+          <div><h4>Одна страница, без мусора</h4><p>Клиенту нужны три ответа: кто вы, сколько стоит, как записаться. Всё на одном экране.</p></div>
+        </article>
+        <article class="principle reveal" style="--d:.18s">
+          <span class="num">04</span>
+          <div><h4>Работает с телефона</h4><p>Проверяем на экранах, где живёт большинство посетителей. Медленная страница — потерянный клиент.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div class="section-head reveal">
+      <p class="sec-no">04 — Контакт</p>
+      <h2 class="sec-title">Расскажите про бизнес</h2>
+      <p class="sec-lead">Напишите в мессенджер или позвоните — отвечаем сами, обычно в течение часа.</p>
+    </div>
+
+    <div class="contact-grid">
+      <article class="person reveal" style="--d:.0s">
+        <div class="role">Основатель · LUVA Studio</div>
+        <h3>Тимофей</h3>
+        <p class="about">Пишу сайты сам и отвечаю сам. Обычно в течение часа.</p>
+        <div class="links">
+          <a href="https://t.me/IScrooge" target="_blank" rel="noopener">Telegram <em>@IScrooge</em></a>
+          <a href="https://vk.ru/dxoxoxoxo" target="_blank" rel="noopener">ВКонтакте <em>dxoxoxoxo</em></a>
+          <a href="https://max.ru/u/f9LHodD0cOLpW0nyk4DoznYEAWaI_S0lQt4NXdkxhe-nXxVHyChp10l8eHY" target="_blank" rel="noopener">MAX <em>профиль</em></a>
+          <a href="https://wa.me/79135100623" target="_blank" rel="noopener">WhatsApp <em>+7 913 510-06-23</em></a>
+        </div>
+      </article>
+
+      <article class="person reveal" style="--d:.08s">
+        <div class="role">Менеджер · LUVA Studio</div>
+        <h3>Арсений</h3>
+        <p class="about">Всегда на связи: отвечаю в мессенджерах и на звонки, помогу с заявкой и деталями проекта.</p>
+        <div class="links">
+          <a href="https://wa.me/79233735974" target="_blank" rel="noopener">WhatsApp <em>+7 923 373-59-74</em></a>
+          <a href="tel:+79233735974">Позвонить <em>+7 923 373-59-74</em></a>
+          <a href="https://vk.ru/gsgbrawler" target="_blank" rel="noopener">ВКонтакте <em>gsgbrawler</em></a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><b>LUVA</b> · студия сайтов · Красноярск · 2026</p>
+</footer>
+
+<script src="lenis.min.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- reveal on scroll ---------- */
+  var revEls = document.querySelectorAll('.reveal');
+  function checkReveal(){
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    for (var i = 0; i < revEls.length; i++){
+      var el = revEls[i];
+      if (el.classList.contains('in')) continue;
+      var r = el.getBoundingClientRect();
+      if (r.top < vh * 0.94 && r.bottom > 0) el.classList.add('in');
+    }
+  }
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    revEls.forEach(function(el){ io.observe(el); });
+  }
+  window.addEventListener('scroll', checkReveal, { passive: true });
+  window.addEventListener('resize', checkReveal);
+  window.addEventListener('load', checkReveal);
+  setTimeout(checkReveal, 350);
+
+  /* ---------- intro: солнце встаёт ---------- */
+  function ready(){ document.body.classList.add('ready'); }
+  window.addEventListener('load', ready);
+  setTimeout(ready, 900);
+
+  /* ---------- Lenis smooth scroll ---------- */
+  var lenis = null;
+  if (typeof Lenis !== 'undefined'){
+    lenis = new Lenis({
+      duration: 1.15,
+      easing: function(t){ return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 1.4
+    });
+    function raf(time){
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+  }
+
+  /* ---------- якоря ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      var hash = a.getAttribute('href');
+      if (!hash || hash === '#') return;
+      var el = document.querySelector(hash);
+      if (!el) return;
+      ev.preventDefault();
+      if (lenis) lenis.scrollTo(el, { offset: -58, duration: 1.25 });
+      else el.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  /* ---------- progress, nav, параллакс солнца ---------- */
+  var bar = document.getElementById('progress');
+  var nav = document.getElementById('nav');
+  var sunLayer = document.querySelector('.sun-layer');
+  function onScroll(){
+    var y = window.scrollY || window.pageYOffset || 0;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+    if (nav) nav.classList.toggle('scrolled', y > 30);
+    if (sunLayer && y < window.innerHeight * 1.3){
+      sunLayer.style.transform = 'translate3d(0,' + (y * 0.18).toFixed(1) + 'px,0)';
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- объём у заголовка LUVA ---------- */
+  var titleSpans = document.querySelectorAll('.hero-title .l');
+  var titleEl = document.querySelector('.hero-title');
+  function lerp(a, b, t){ return a + (b - a) * t; }
+  function buildTitle3D(){
+    if (!titleSpans.length || !titleEl) return;
+    var fs = parseFloat(getComputedStyle(titleSpans[0]).fontSize) || 180;
+    var depth = Math.max(8, Math.round(fs * 0.08));
+    var stops = [
+      [0,   [48, 36, 26]],
+      [0.45,[104, 68, 38]],
+      [0.8, [184, 122, 64]],
+      [1,   [240, 184, 112]]
+    ];
+    function colorAt(t){
+      for (var k = 0; k < stops.length - 1; k++){
+        var a = stops[k], b = stops[k + 1];
+        if (t <= b[0]){
+          var u = (t - a[0]) / (b[0] - a[0]);
+          return 'rgb(' + Math.round(lerp(a[1][0], b[1][0], u)) + ',' +
+                          Math.round(lerp(a[1][1], b[1][1], u)) + ',' +
+                          Math.round(lerp(a[1][2], b[1][2], u)) + ')';
+        }
+      }
+      var e = stops[stops.length - 1][1];
+      return 'rgb(' + e[0] + ',' + e[1] + ',' + e[2] + ')';
+    }
+    var sh = [];
+    sh.push('0 -1px 0 rgba(255,238,205,.55)');
+    for (var i = 1; i <= depth; i++){
+      var t = i / depth;
+      var x = (i * 0.14).toFixed(1);
+      sh.push(x + 'px ' + i + 'px 0 ' + colorAt(t));
+    }
+    sh.push('0 ' + (depth + 1) + 'px 0 rgba(255,226,168,.9)');
+    sh.push((depth * 0.14).toFixed(1) + 'px ' + (depth + 5) + 'px 16px rgba(150,92,40,.45)');
+    sh.push('0 ' + (depth + 24) + 'px 42px rgba(255,190,110,.34)');
+    sh.push('0 3px 46px rgba(255,255,255,.55)');
+    var val = sh.join(',');
+    titleSpans.forEach(function(s){ s.style.setProperty('--ts', val); });
+  }
+  buildTitle3D();
+  var titletimer = null;
+  window.addEventListener('resize', function(){
+    clearTimeout(titletimer);
+    titletimer = setTimeout(buildTitle3D, 180);
+  });
+
+  /* ---------- лёгкий наклон заголовка от курсора ---------- */
+  if (titleEl && window.matchMedia('(pointer: fine)').matches &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var heroEl = document.querySelector('.hero');
+    var tx = 0, ty = 0;
+    function applyTilt(){
+      titleEl.style.transform = 'perspective(1400px) rotateX(' + (7 - ty * 3.2).toFixed(2) + 'deg) rotateY(' + (tx * 4).toFixed(2) + 'deg)';
+    }
+    if (heroEl){
+      heroEl.addEventListener('pointermove', function(e){
+        var r = heroEl.getBoundingClientRect();
+        tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        applyTilt();
+      });
+      heroEl.addEventListener('pointerleave', function(){
+        tx = 0; ty = 0; applyTilt();
+      });
+    }
+  }
+})();
+</script>
+</body>
+</html>

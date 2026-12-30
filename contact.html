@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Контакт — LUVA · сайты для малого бизнеса</title>
+  <meta name="description" content="Связаться с LUVA: Telegram @IScrooge, ВКонтакте, WhatsApp +7 913 510-06-23. Покажу примеры и пришлю КП на сайт.">
+  <meta name="theme-color" content="#f4f1ea">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas class="bg3d" id="bg3d" aria-hidden="true"></canvas>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a class="logo" href="index.html" aria-label="LUVA — на главную">
+        <span class="logo__mark" aria-hidden="true">L</span>
+        <span class="logo__text">LUVA<small>studio</small></span>
+      </a>
+      <nav class="nav__links" aria-label="Основная навигация">
+        <a href="works.html">Работы</a>
+        <a href="services.html">Услуги</a>
+        <a href="pricing.html">Цены</a>
+        <a href="contact.html">Контакт</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--sm" href="contact.html">Получить КП</a>
+        <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-menu__nav" aria-label="Мобильная навигация">
+      <a href="index.html"><span>00</span>Главная</a>
+      <a href="works.html"><span>01</span>Работы</a>
+      <a href="services.html"><span>02</span>Услуги</a>
+      <a href="pricing.html"><span>03</span>Цены</a>
+      <a href="contact.html"><span>04</span>Контакт</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a href="https://t.me/IScrooge" target="_blank" rel="noopener">Telegram @IScrooge</a>
+      <span>Красноярск · 2026</span>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow__dot"></span>Контакт · Красноярск</p>
+        <h1>Покажу примеры<br>и пришлю КП.</h1>
+        <p class="section-lead">Напишите в Telegram, WhatsApp или ВКонтакте. Отвечаю сам, обычно в течение часа.</p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact__links">
+          <a class="contact-link reveal" href="https://t.me/IScrooge" target="_blank" rel="noopener">
+            <span class="contact-link__label">Telegram</span>
+            <strong>@IScrooge</strong>
+            <span class="contact-link__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="contact-link reveal" href="https://wa.me/79135100623" target="_blank" rel="noopener">
+            <span class="contact-link__label">WhatsApp</span>
+            <strong>+7 913 510-06-23</strong>
+            <span class="contact-link__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="contact-link reveal" href="https://vk.ru/dxoxoxoxo" target="_blank" rel="noopener">
+            <span class="contact-link__label">ВКонтакте</span>
+            <strong>dxoxoxoxo</strong>
+            <span class="contact-link__arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <p class="contact__quote reveal">«Сначала сделаем — потом решаете. Без предоплаты».</p>
+      </div>
+      <div class="contact__word" aria-hidden="true">LUVA</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="logo" href="index.html" aria-label="LUVA — на главную">
+        <span class="logo__mark" aria-hidden="true">L</span>
+        <span class="logo__text">LUVA<small>studio</small></span>
+      </a>
+      <nav class="footer__nav" aria-label="Страницы">
+        <a href="works.html">Работы</a>
+        <a href="services.html">Услуги</a>
+        <a href="pricing.html">Цены</a>
+        <a href="contact.html">Контакт</a>
+      </nav>
+      <p>Сайты для малого бизнеса · Красноярск</p>
+      <p>© 2026 LUVA</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

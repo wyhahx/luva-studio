@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Услуги — LUVA · сайты для малого бизнеса</title>
+  <meta name="description" content="Что входит в сайт для малого бизнеса от LUVA: структура и текст, дизайн под нишу, заявка и звонок, исходник и правки. Три шага — и сайт в сети.">
+  <meta name="theme-color" content="#f4f1ea">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas class="bg3d" id="bg3d" aria-hidden="true"></canvas>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a class="logo" href="index.html" aria-label="LUVA — на главную">
+        <span class="logo__mark" aria-hidden="true">L</span>
+        <span class="logo__text">LUVA<small>studio</small></span>
+      </a>
+      <nav class="nav__links" aria-label="Основная навигация">
+        <a href="works.html">Работы</a>
+        <a href="services.html">Услуги</a>
+        <a href="pricing.html">Цены</a>
+        <a href="contact.html">Контакт</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--sm" href="contact.html">Получить КП</a>
+        <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-menu__nav" aria-label="Мобильная навигация">
+      <a href="index.html"><span>00</span>Главная</a>
+      <a href="works.html"><span>01</span>Работы</a>
+      <a href="services.html"><span>02</span>Услуги</a>
+      <a href="pricing.html"><span>03</span>Цены</a>
+      <a href="contact.html"><span>04</span>Контакт</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a href="https://t.me/IScrooge" target="_blank" rel="noopener">Telegram @IScrooge</a>
+      <span>Красноярск · 2026</span>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow__dot"></span>Что входит в работу</p>
+        <h1>Одна страница.<br>Ничего лишнего.</h1>
+        <p class="section-lead">Не собираем «сайт ради сайта». Сначала разбираем, что вы продаёте, потом пишем текст, собираем дизайн и подключаем заявку.</p>
+      </div>
+    </section>
+
+    <section class="page-section" aria-label="Услуги">
+      <div class="container">
+        <div class="services__list">
+          <article class="service reveal">
+            <span class="service__num">01</span>
+            <div><h2>Структура и текст</h2><p>Услуги, цены, ответы на частые вопросы — простыми словами. Без «широкого спектра услуг» и воды.</p></div>
+          </article>
+          <article class="service reveal">
+            <span class="service__num">02</span>
+            <div><h2>Дизайн под нишу</h2><p>Не шаблон: подбираем типографику, цвет и подачу под ваш бизнес. Нормально открывается с телефона.</p></div>
+          </article>
+          <article class="service reveal">
+            <span class="service__num">03</span>
+            <div><h2>Заявка и звонок</h2><p>Кнопки связи, форма или калькулятор. Клиенту не нужно искать, куда нажать, — всё на виду.</p></div>
+          </article>
+          <article class="service reveal">
+            <span class="service__num">04</span>
+            <div><h2>Исходник и правки</h2><p>Отдаём исходник: тексты и цены сможете менять сами. Правим, пока не станет вашим.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process" aria-labelledby="process-h">
+      <div class="container">
+        <div class="process__head reveal">
+          <div>
+            <p class="eyebrow eyebrow--light"><span class="eyebrow__num">03</span> Процесс</p>
+            <h2 id="process-h">Три шага —<br>и сайт в сети.</h2>
+          </div>
+          <p class="section-lead">Сначала показываем готовую работу. Платите, когда увидите результат и скажете «ок».</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__num">01</span>
+            <span class="step__time">День 0</span>
+            <h3>Бриф</h3>
+            <p>15 минут в Telegram или по телефону: что продаёте, кому, какие цены и что важно показать.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">02</span>
+            <span class="step__time">День 1–2</span>
+            <h3>Сборка</h3>
+            <p>Текст, дизайн и вёрстка. Присылаю ссылку на готовую версию — смотрите с любого устройства.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">03</span>
+            <span class="step__time">День 2</span>
+            <h3>Запуск</h3>
+            <p>Вносим правки, публикуем на вашем домене и передаём исходник. Сайт живёт и приносит заявки.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="page-cta">
+      <div class="container page-cta__inner reveal">
+        <div>
+          <p class="eyebrow eyebrow--light"><span class="eyebrow__num">→</span> Старт</p>
+          <h2>Посмотрите работы<br>и цены.</h2>
+        </div>
+        <a class="btn btn--light" href="works.html">Смотреть работы <span aria-hidden="true">↘</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="logo" href="index.html" aria-label="LUVA — на главную">
+        <span class="logo__mark" aria-hidden="true">L</span>
+        <span class="logo__text">LUVA<small>studio</small></span>
+      </a>
+      <nav class="footer__nav" aria-label="Страницы">
+        <a href="works.html">Работы</a>
+        <a href="services.html">Услуги</a>
+        <a href="pricing.html">Цены</a>
+        <a href="contact.html">Контакт</a>
+      </nav>
+      <p>Сайты для малого бизнеса · Красноярск</p>
+      <p>© 2026 LUVA</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,336 +1,284 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>LUVA — сайты для малого бизнеса · тушь и пиксель</title>
-  <meta name="description" content="LUVA Studio · Красноярск. Сайты для малого бизнеса: 15 000 ₽, 2 дня, без предоплаты. Кисть → пиксель: дизайн, вёрстка, публикация.">
-  <meta name="theme-color" content="#0b0505">
+  <title>LUVA — сайты для малого бизнеса за 2 дня · Красноярск</title>
+  <meta name="description" content="LUVA — студия сайтов из Красноярска. Одностраничник для малого бизнеса: 15 000 ₽, 2 дня, без предоплаты. Показываем готовый сайт — платите, только если нравится.">
+  <meta name="theme-color" content="#f2eee4">
+  <link rel="canonical" href="https://wyhahx.github.io/luva-studio/">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="LUVA — сайты для малого бизнеса за 2 дня">
-  <meta property="og:description" content="Одностраничник с ценами, примерами и заявкой. 15 000 ₽ · 2 дня · без предоплаты.">
+  <meta property="og:description" content="Одностраничник с ценами, работами и заявкой. 15 000 ₽ · 2 дня · без предоплаты.">
+  <meta property="og:url" content="https://wyhahx.github.io/luva-studio/">
+  <meta property="og:image" content="https://wyhahx.github.io/luva-studio/assets/img/work-remont.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Marck+Script&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');</script>
+  <style>:focus-visible{outline:2px solid #1e3bff;outline-offset:4px}</style>
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "LUVA",
+    "url": "https://wyhahx.github.io/luva-studio/",
+    "description": "Студия сайтов из Красноярска: одностраничники для малого бизнеса за 2 дня, 15 000 ₽, без предоплаты.",
+    "areaServed": { "@type": "City", "name": "Красноярск" },
+    "priceRange": "15 000–30 000 ₽",
+    "sameAs": ["https://t.me/IScrooge", "https://vk.ru/dxoxoxoxo"]
+  }
+  </script>
 </head>
 <body>
-  <!-- Интро-сплэш: LUVA тушью, потом главная -->
-  <div class="intro" id="intro" aria-hidden="true">
-    <div class="intro__sun" aria-hidden="true"></div>
-    <div class="intro__glow" aria-hidden="true"></div>
-    <svg class="intro__word" id="introWord" viewBox="0 0 1000 320" role="presentation" aria-hidden="true">
-      <defs>
-        <mask id="introMask" maskUnits="userSpaceOnUse" x="0" y="50" width="1000" height="320">
-          <rect x="0" y="50" width="1000" height="320" fill="#000"/>
-          <path id="introMaskPath" class="intro__mask-path" d="M 322 118 C 285 106 236 126 236 176 C 236 222 268 266 256 300 C 272 314 330 306 372 288 C 392 252 400 208 404 196 C 408 240 404 282 420 300 C 436 312 446 280 452 214 C 456 258 460 290 476 300 C 490 306 500 284 508 252 C 514 230 524 212 530 206 C 538 248 548 286 562 298 C 576 304 584 262 592 216 C 598 250 604 280 616 278 C 626 240 640 202 676 198 C 698 200 706 232 696 262 C 686 288 656 302 638 284 C 622 264 632 228 664 212 C 684 204 704 210 712 232 C 720 256 728 284 744 290 C 752 292 756 287 754 280"/>
-          <path id="introMaskSweep" class="intro__mask-sweep" d="M 130 210 H 870"/>
-          <rect x="757" y="274" width="31" height="32" fill="#000"/>
-          <circle id="introMaskDot" cx="771.5" cy="289" r="0" fill="#fff"/>
-        </mask>
-      </defs>
-      <text class="intro__sign" x="500" y="300" text-anchor="middle" mask="url(#introMask)">Luva.</text>
-      <path id="introTrail" class="intro__trail" d="M 322 118 C 285 106 236 126 236 176 C 236 222 268 266 256 300 C 272 314 330 306 372 288 C 392 252 400 208 404 196 C 408 240 404 282 420 300 C 436 312 446 280 452 214 C 456 258 460 290 476 300 C 490 306 500 284 508 252 C 514 230 524 212 530 206 C 538 248 548 286 562 298 C 576 304 584 262 592 216 C 598 250 604 280 616 278 C 626 240 640 202 676 198 C 698 200 706 232 696 262 C 686 288 656 302 638 284 C 622 264 632 228 664 212 C 684 204 704 210 712 232 C 720 256 728 284 744 290 C 752 292 756 287 754 280"/>
-      <g id="introDrops" class="intro__drops"></g>
-      <circle class="intro__tip" id="introTip" cx="0" cy="0" r="9"/>
-    </svg>
-    <div class="intro__stroke" aria-hidden="true"></div>
-    <p class="intro__sub">Студия сайтов · Красноярск</p>
-    <p class="intro__jp" lang="ja">意志は形になる。</p>
-    <p class="intro__skip">Нажмите, чтобы пропустить</p>
-  </div>
+  <a class="skip-link" href="#works">Перейти к работам</a>
 
-  <div class="grain" aria-hidden="true"></div>
-  <div class="progress" id="progress" aria-hidden="true"></div>
-
-  <header class="nav" id="nav">
-    <div class="container nav__inner">
-      <a class="logo" href="#top" aria-label="LUVA — на главную">
-        <span class="logo__mark" aria-hidden="true">L</span>
-        <span class="logo__text">LUVA<small>studio</small></span>
-      </a>
-      <nav class="nav__links" aria-label="Основная навигация">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top" aria-label="LUVA — на главную">LUVA<span class="logo-dot" aria-hidden="true"></span></a>
+      <nav class="nav" aria-label="Основная навигация">
         <a href="#works">Работы</a>
-        <a href="#services">Цены</a>
+        <a href="#prices">Цены</a>
         <a href="#process">Процесс</a>
         <a href="#contact">Контакт</a>
       </nav>
-      <div class="nav__actions">
-        <a class="btn btn--sm" href="#contact">Получить КП</a>
-        <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
-          <span></span><span></span>
-        </button>
-      </div>
+      <a class="btn btn--line btn--small" href="https://wa.me/79135100623" target="_blank" rel="noopener">Написать <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
-  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-    <nav class="mobile-menu__nav" aria-label="Мобильная навигация">
-      <a href="#works"><span>01</span>Работы</a>
-      <a href="#services"><span>02</span>Цены</a>
-      <a href="#process"><span>03</span>Процесс</a>
-      <a href="#contact"><span>04</span>Контакт</a>
-    </nav>
-    <div class="mobile-menu__foot">
-      <a href="https://t.me/IScrooge" target="_blank" rel="noopener">Telegram @IScrooge</a>
-      <span>Красноярск · 2026</span>
-    </div>
-  </div>
-
   <main id="top">
-    <!-- HERO: тёмно-красный, слэб-надпись, вертикальный японский текст, мазки -->
-    <div class="hero-stage" id="heroStage">
-      <section class="hero" id="hero" aria-labelledby="hero-h">
-        <div class="hero__bg" aria-hidden="true">
-          <div class="hero__smoke hero__smoke--a"></div>
-          <div class="hero__smoke hero__smoke--b"></div>
-          <div class="hero__stars"></div>
-          <canvas class="hero__sparks" id="heroSparks"></canvas>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="masthead-row">
+          <p class="masthead">Студия сайтов · Красноярск</p>
+          <p class="masthead masthead--right">Сайты за 2 дня · без предоплаты</p>
+        </div>
+        <h1 id="hero-title">Сайт для вашего дела<br><em>— за два дня<span class="dot">.</span></em></h1>
+
+        <div class="hero-grid">
+          <p class="hero-lead">Одностраничник с ценами, работами и заявкой. Показываем готовый сайт — вы платите, только если он вам нравится.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="https://wa.me/79135100623" target="_blank" rel="noopener">Написать в WhatsApp <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--line" href="#works">Смотреть работы <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
 
-        <div class="hero__inner container">
-          <p class="hero__meta" aria-hidden="true">
-            <span>LUVA STUDIO</span>
-            <span>KRASNOYARSK · 2026</span>
-            <span>САЙТЫ ЗА 2 ДНЯ</span>
-          </p>
+        <dl class="facts">
+          <div class="fact">
+            <dt>Срок</dt>
+            <dd>2 дня</dd>
+          </div>
+          <div class="fact">
+            <dt>Старт</dt>
+            <dd>15 000 ₽</dd>
+          </div>
+          <div class="fact">
+            <dt>Предоплата</dt>
+            <dd>0 ₽</dd>
+          </div>
+          <div class="fact">
+            <dt>В портфолио</dt>
+            <dd>41 сайт</dd>
+          </div>
+        </dl>
 
-          <div class="hero__copy">
-            <p class="hero__kicker"><i></i>Веб-студия · сайты для малого бизнеса</p>
-            <h1 class="hero__title" id="hero-h">
-              <span class="hero__line hero__line--big"><span>BRUSH TO</span></span>
-              <span class="hero__line hero__line--big"><span>DIGITAL.</span></span>
-              <span class="hero__line hero__line--thin"><span>ONLY THE CRAFT</span></span>
-              <span class="hero__line hero__line--big"><span>STAYS HUMAN.</span></span>
-            </h1>
-            <p class="hero__sign" aria-hidden="true">Luva.</p>
-            <p class="hero__lead">Одностраничник с ценами, примерами и заявкой. Показываем готовый сайт — платите, только если нравится.</p>
-            <div class="hero__actions">
-              <a class="btn" href="#contact">Получить КП <span aria-hidden="true">↘</span></a>
-              <a class="btn btn--ghost" href="#works">Смотреть работы</a>
+        <figure class="frame" data-reveal>
+          <div class="frame-bar" aria-hidden="true">
+            <span class="frame-dots"><i></i><i></i><i></i></span>
+            <span class="frame-url">wyhahx.github.io/remont</span>
+          </div>
+          <img src="assets/img/work-remont.jpg" width="1400" height="876" alt="Первый экран сайта «Ремонт квартир» — заголовок, предложение и кнопка" fetchpriority="high">
+          <figcaption class="frame-cap">
+            <span>01 — Ремонт квартир</span>
+            <a href="https://wyhahx.github.io/remont/" target="_blank" rel="noopener">Открыть сайт <span aria-hidden="true">↗</span></a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="statement" aria-label="О студии">
+      <div class="wrap">
+        <p class="statement-text" data-reveal>Нас двое. С вами говорит тот же человек, который делает сайт — <em>без менеджеров и «передам коллеге».</em></p>
+      </div>
+    </section>
+
+    <section class="section" id="works" aria-labelledby="works-title">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <span class="sec-num">01</span>
+          <h2 id="works-title">Работы</h2>
+          <p class="sec-note">12 живых сайтов. Каждый открывается — можно потыкать.</p>
+        </div>
+
+        <ol class="works" id="worksList">
+          <li class="work"><a class="work-link" href="https://wyhahx.github.io/remont/" target="_blank" rel="noopener" data-img="assets/img/work-remont.jpg">
+            <span class="work-idx">01</span>
+            <img class="work-thumb" src="assets/img/work-remont.jpg" alt="" width="72" height="45" loading="lazy">
+            <span class="work-name">Ремонт квартир</span>
+            <span class="work-cat">Сайт под ключ</span>
+            <span class="work-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          <li class="work"><a class="work-link" href="https://wyhahx.github.io/potolki/" target="_blank" rel="noopener" data-img="assets/img/work-potolki.jpg">
+            <span class="work-idx">02</span>
+            <img class="work-thumb" src="assets/img/work-potolki.jpg" alt="" width="72" height="45" loading="lazy">
+            <span class="work-name">Натяжные потолки</span>
+            <span class="work-cat">Демо</span>
+            <span class="work-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          <li class="work"><a class="work-link" href="https://wyhahx.github.io/barbershop-demo/" target="_blank" rel="noopener" data-img="assets/img/work-barbershop.jpg">
+            <span class="work-idx">03</span>
+            <img class="work-thumb" src="assets/img/work-barbershop.jpg" alt="" width="72" height="45" loading="lazy">
+            <span class="work-name">Барбершоп</span>
+            <span class="work-cat">Демо</span>
+            <span class="work-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          <li class="work"><a class="work-link" href="https://wyhahx.github.io/cafe-demo/" target="_blank" rel="noopener" data-img="assets/img/work-cafe.jpg">
+            <span class="work-idx">04</span>
+            <img class="work-thumb" src="assets/img/work-cafe.jpg" alt="" width="72" height="45" loading="lazy">
+            <span class="work-name">Кафе</span>
+            <span class="work-cat">Демо</span>
+            <span class="work-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          <li class="work"><a class="work-link" href="https://wyhahx.github.io/flowers-demo/" target="_blank" rel="noopener" data-img="assets/img/work-flowers.jpg">
+            <span class="work-idx">05</span>
+            <img class="work-thumb" src="assets/img/work-flowers.jpg" alt="" width="72" height="45" loading="lazy">
+            <span class="work-name">Цветы</span>
+            <span class="work-cat">Демо</span>
+            <span class="work-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          <li class="work"><a class="work-link" href="https://wyhahx.github.io/atelier-demo/" target="_blank" rel="noopener" data-img="assets/img/work-atelier.jpg">
+            <span class="work-idx">06</span>
+            <img class="work-thumb" src="assets/img/work-atelier.jpg" alt="" width="72" height="45" loading="lazy">
+            <span class="work-name">Ателье</span>
+            <span class="work-cat">Демо</span>
+            <span class="work-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          <li class="work"><a class="work-link" href="https://wyhahx.github.io/furniture-demo/" target="_blank" rel="noopener" data-img="assets/img/work-furniture.jpg">
+            <span class="work-idx">07</span>
+            <img class="work-thumb" src="assets/img/work-furniture.jpg" alt="" width="72" height="45" loading="lazy">
+            <span class="work-name">Мебель</span>
+            <span class="work-cat">Демо</span>
+            <span class="work-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          <li class="work"><a class="work-link" href="https://wyhahx.github.io/auto-demo/" target="_blank" rel="noopener" data-img="assets/img/work-auto.jpg">
+            <span class="work-idx">08</span>
+            <img class="work-thumb" src="assets/img/work-auto.jpg" alt="" width="72" height="45" loading="lazy">
+            <span class="work-name">Автосервис</span>
+            <span class="work-cat">Демо</span>
+            <span class="work-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          <li class="work"><a class="work-link" href="https://wyhahx.github.io/crystal-cleaning/" target="_blank" rel="noopener" data-img="assets/img/work-crystal.jpg">
+            <span class="work-idx">09</span>
+            <img class="work-thumb" src="assets/img/work-crystal.jpg" alt="" width="72" height="45" loading="lazy">
+            <span class="work-name">Клининг</span>
+            <span class="work-cat">Демо</span>
+            <span class="work-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          <li class="work"><a class="work-link" href="https://wyhahx.github.io/dizayn-proekt/" target="_blank" rel="noopener" data-img="assets/img/work-dizayn.jpg">
+            <span class="work-idx">10</span>
+            <img class="work-thumb" src="assets/img/work-dizayn.jpg" alt="" width="72" height="45" loading="lazy">
+            <span class="work-name">Дизайн-проект</span>
+            <span class="work-cat">Демо</span>
+            <span class="work-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          <li class="work"><a class="work-link" href="https://wyhahx.github.io/monada/" target="_blank" rel="noopener" data-img="assets/img/work-monada.jpg">
+            <span class="work-idx">11</span>
+            <img class="work-thumb" src="assets/img/work-monada.jpg" alt="" width="72" height="45" loading="lazy">
+            <span class="work-name">Салон красоты</span>
+            <span class="work-cat">Демо</span>
+            <span class="work-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          <li class="work"><a class="work-link" href="https://wyhahx.github.io/stroybaza/" target="_blank" rel="noopener" data-img="assets/img/work-stroybaza.jpg">
+            <span class="work-idx">12</span>
+            <img class="work-thumb" src="assets/img/work-stroybaza.jpg" alt="" width="72" height="45" loading="lazy">
+            <span class="work-name">Стройбаза</span>
+            <span class="work-cat">Демо</span>
+            <span class="work-arrow" aria-hidden="true">↗</span>
+          </a></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="prices" aria-labelledby="prices-title">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <span class="sec-num">02</span>
+          <h2 id="prices-title">Цены</h2>
+          <p class="sec-note">Цена известна до разговора. Никаких «зависит от задачи».</p>
+        </div>
+
+        <div class="plans">
+          <article class="plan" data-reveal>
+            <div class="plan-head">
+              <h3>Старт</h3>
+              <span class="plan-term">2 дня</span>
             </div>
-            <dl class="hero__facts">
-              <div><dt>Цена</dt><dd>15 000 ₽</dd></div>
-              <div><dt>Срок</dt><dd>2 дня</dd></div>
-              <div><dt>Предоплата</dt><dd>0 ₽</dd></div>
-              <div><dt>Портфолио</dt><dd>41 сайт</dd></div>
-            </dl>
-          </div>
-
-          <div class="hero__jp" lang="ja" aria-hidden="true">意志は形になる。</div>
-
-          <div class="hero__strokes" aria-hidden="true"><i></i><i></i><i></i></div>
-
-          <div class="hero__scroll" aria-hidden="true"><i></i>Листайте вниз</div>
-        </div>
-      </section>
-    </div>
-
-    <!-- SHEET: белый лист-коллаж наезжает поверх hero -->
-    <section class="sheet" id="studio" aria-labelledby="sheet-h">
-      <div class="sheet__edge" aria-hidden="true"></div>
-
-      <div class="sheet__collage" id="collage">
-        <p class="eyebrow collage__eyebrow"><span class="eyebrow__num">01</span> Студия · LUVA</p>
-        <div class="collage__sun" data-depth="0.25" aria-hidden="true"></div>
-        <div class="collage__word collage__word--top" data-depth="0.45" aria-hidden="true">BRUSH</div>
-        <img class="collage__ink" id="collageInk" src="assets/img/ink-samurai.jpg" alt="" width="1664" height="2496" data-depth="0.85" aria-hidden="true" decoding="async">
-        <div class="collage__word collage__word--bottom" data-depth="0.6" aria-hidden="true">DIGITAL</div>
-        <div class="collage__sign" data-depth="1.15" aria-hidden="true">Luva.</div>
-        <div class="collage__tag" data-depth="1.0">САЙТЫ ДЛЯ МАЛОГО БИЗНЕСА · КРАСНОЯРСК · 2026</div>
-        <div class="collage__dab" data-depth="1.05" aria-hidden="true"></div>
-        <div class="collage__dab collage__dab--2" data-depth="0.9" aria-hidden="true"></div>
-      </div>
-
-      <div class="sheet__intro container reveal" aria-labelledby="sheet-h">
-        <div>
-          <p class="eyebrow"><span class="eyebrow__num">02</span> Кисть → пиксель</p>
-          <h2 id="sheet-h">Кисть → пиксель.<br><span>Сайт, который продаёт.</span></h2>
-        </div>
-        <div class="sheet__side">
-          <p class="sheet__lead">LUVA — студия сайтов из Красноярска. Делаем одностраничники для малого бизнеса: показываем готовый сайт через 2 дня, платите, только если нравится.</p>
-          <a class="btn btn--ink" href="#works">Смотреть работы <span aria-hidden="true">↘</span></a>
-        </div>
-      </div>
-
-      <div class="ticker" aria-hidden="true">
-        <div class="ticker__track">
-          <span>КИСТЬ → ПИКСЕЛЬ</span><b>✦</b>
-          <span>ЛЕНДИНГИ ЗА 2 ДНЯ</span><b>✦</b>
-          <span>15 000 ₽</span><b>✦</b>
-          <span>БЕЗ ПРЕДОПЛАТЫ</span><b>✦</b>
-          <span>КРАСНОЯРСК</span><b>✦</b>
-          <span>КИСТЬ → ПИКСЕЛЬ</span><b>✦</b>
-          <span>ЛЕНДИНГИ ЗА 2 ДНЯ</span><b>✦</b>
-          <span>15 000 ₽</span><b>✦</b>
-          <span>БЕЗ ПРЕДОПЛАТЫ</span><b>✦</b>
-          <span>КРАСНОЯРСК</span><b>✦</b>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT: чёрная секция с огромным словом -->
-    <section class="about" id="about" aria-labelledby="about-h">
-      <div class="about__word" id="aboutWord" aria-hidden="true">ABOUT</div>
-      <div class="container about__inner">
-        <p class="eyebrow eyebrow--light"><span class="eyebrow__num">02</span> О студии</p>
-        <h2 id="about-h">Мы делаем сайты<br>как самураи — <em>чисто и в срок.</em></h2>
-        <div class="about__grid">
-          <div class="about__text reveal">
-            <p>LUVA — небольшая студия из Красноярска. Работаем вдвоём и на связи без бюрократии: пишете в WhatsApp или Telegram — отвечает тот, кто делает сайт.</p>
-            <p>Каждый проект — как удар кистью: одна точная идея, крупная типографика, живые детали и никакой воды. Сдаём за 2 дня, предоплату не берём.</p>
-          </div>
-          <dl class="about__stats reveal">
-            <div><dt>Первый сайт</dt><dd>2 дня</dd></div>
-            <div><dt>Цена старта</dt><dd>15 000 ₽</dd></div>
-            <div><dt>Предоплата</dt><dd>0 ₽</dd></div>
-            <div><dt>Портфолио</dt><dd>41</dd></div>
-          </dl>
-          <p class="about__jp" lang="ja" aria-hidden="true">意志は形になる。</p>
-        </div>
-        <div class="about__brush" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <!-- WORKS -->
-    <section class="works" id="works" aria-labelledby="works-h">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <p class="eyebrow"><span class="eyebrow__num">03</span> Работы</p>
-            <h2 id="works-h">Сделано<br>с тушью.</h2>
-          </div>
-          <p class="section-note">Живые сайты — можно открыть и потыкать. Сайты клиентов и демо для ниш.</p>
-        </div>
-
-        <div class="works__grid">
-          <article class="work reveal">
-            <a class="work__media" href="https://wyhahx.github.io/remont/" target="_blank" rel="noopener" aria-label="Открыть работу Ремонт квартир">
-              <img src="assets/img/work-remont.jpg" alt="Ремонт квартир — превью сайта" width="1400" height="876" loading="lazy">
-            </a>
-            <div class="work__meta"><span>01</span><h3>Ремонт квартир</h3><em>Сайт под ключ</em></div>
-          </article>
-          <article class="work reveal">
-            <a class="work__media" href="https://wyhahx.github.io/potolki/" target="_blank" rel="noopener" aria-label="Открыть работу Натяжные потолки">
-              <img src="assets/img/work-potolki.jpg" alt="Натяжные потолки — превью сайта" width="1400" height="876" loading="lazy">
-            </a>
-            <div class="work__meta"><span>02</span><h3>Натяжные потолки</h3><em>Демо</em></div>
-          </article>
-          <article class="work reveal">
-            <a class="work__media" href="https://wyhahx.github.io/barbershop-demo/" target="_blank" rel="noopener" aria-label="Открыть работу Барбершоп">
-              <img src="assets/img/work-barbershop.jpg" alt="Барбершоп — превью сайта" width="1400" height="876" loading="lazy">
-            </a>
-            <div class="work__meta"><span>03</span><h3>Барбершоп</h3><em>Демо</em></div>
-          </article>
-          <article class="work reveal">
-            <a class="work__media" href="https://wyhahx.github.io/cafe-demo/" target="_blank" rel="noopener" aria-label="Открыть работу Кафе">
-              <img src="assets/img/work-cafe.jpg" alt="Кафе — превью сайта" width="1400" height="876" loading="lazy">
-            </a>
-            <div class="work__meta"><span>04</span><h3>Кафе</h3><em>Демо</em></div>
-          </article>
-          <article class="work reveal">
-            <a class="work__media" href="https://wyhahx.github.io/flowers-demo/" target="_blank" rel="noopener" aria-label="Открыть работу Цветы">
-              <img src="assets/img/work-flowers.jpg" alt="Цветы — превью сайта" width="1400" height="876" loading="lazy">
-            </a>
-            <div class="work__meta"><span>05</span><h3>Цветы</h3><em>Демо</em></div>
-          </article>
-          <article class="work reveal">
-            <a class="work__media" href="https://wyhahx.github.io/atelier-demo/" target="_blank" rel="noopener" aria-label="Открыть работу Ателье">
-              <img src="assets/img/work-atelier.jpg" alt="Ателье — превью сайта" width="1400" height="876" loading="lazy">
-            </a>
-            <div class="work__meta"><span>06</span><h3>Ателье</h3><em>Демо</em></div>
-          </article>
-          <article class="work reveal">
-            <a class="work__media" href="https://wyhahx.github.io/furniture-demo/" target="_blank" rel="noopener" aria-label="Открыть работу Мебель">
-              <img src="assets/img/work-furniture.jpg" alt="Мебель — превью сайта" width="1400" height="876" loading="lazy">
-            </a>
-            <div class="work__meta"><span>07</span><h3>Мебель</h3><em>Демо</em></div>
-          </article>
-          <article class="work reveal">
-            <a class="work__media" href="https://wyhahx.github.io/auto-demo/" target="_blank" rel="noopener" aria-label="Открыть работу Автосервис">
-              <img src="assets/img/work-auto.jpg" alt="Автосервис — превью сайта" width="1400" height="876" loading="lazy">
-            </a>
-            <div class="work__meta"><span>08</span><h3>Автосервис</h3><em>Демо</em></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- SERVICES / PRICING -->
-    <section class="services" id="services" aria-labelledby="services-h">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <p class="eyebrow eyebrow--light"><span class="eyebrow__num">04</span> Цены</p>
-            <h2 id="services-h">Цена известна<br>до разговора.</h2>
-          </div>
-          <p class="section-note section-note--light">Никаких «зависит от задачи». Выбираете формат — знаете цену и срок.</p>
-        </div>
-
-        <div class="pricing__grid">
-          <article class="price reveal">
-            <div class="price__top"><span>Старт</span><span>2 дня</span></div>
-            <h3>15 000 ₽</h3>
-            <p class="price__desc">Одностраничный сайт для услуги или небольшого дела.</p>
-            <ul>
+            <p class="plan-price">15 000 ₽</p>
+            <p class="plan-desc">Одностраничный сайт для услуги или небольшого дела.</p>
+            <ul class="plan-list">
               <li>Структура и текст</li>
               <li>Дизайн и мобильная версия</li>
               <li>Кнопки связи и заявка</li>
               <li>Публикация и исходник</li>
               <li>Правки до результата</li>
             </ul>
-            <a class="btn btn--wide" href="#contact">Получить КП <span aria-hidden="true">↘</span></a>
-            <small>Без предоплаты. Платите после просмотра.</small>
+            <p class="plan-note">Без предоплаты. Платите после просмотра.</p>
+            <a class="plan-link" href="https://wa.me/79135100623" target="_blank" rel="noopener">Хочу «Старт» <span aria-hidden="true">↗</span></a>
           </article>
 
-          <article class="price price--dark reveal">
-            <div class="price__top"><span>Бизнес</span><span>5–7 дней</span></div>
-            <h3>30 000 ₽</h3>
-            <p class="price__desc">Для запуска или переезда со старого сайта: больше блоков и логики.</p>
-            <ul>
+          <article class="plan plan--ink" data-reveal>
+            <div class="plan-head">
+              <h3>Бизнес</h3>
+              <span class="plan-term">5–7 дней</span>
+            </div>
+            <p class="plan-price">30 000 ₽</p>
+            <p class="plan-desc">Для запуска или переезда со старого сайта: больше блоков и логики.</p>
+            <ul class="plan-list">
               <li>Всё из «Старта»</li>
               <li>До 5 разделов или страниц</li>
               <li>Калькулятор или расширенная заявка</li>
               <li>Подключение домена и почты</li>
               <li>Две итерации правок</li>
             </ul>
-            <a class="btn btn--light btn--wide" href="#contact">Получить КП <span aria-hidden="true">↘</span></a>
-            <small>50% в начале, 50% после сдачи.</small>
+            <p class="plan-note">50% в начале, 50% после сдачи.</p>
+            <a class="plan-link" href="https://wa.me/79135100623" target="_blank" rel="noopener">Хочу «Бизнес» <span aria-hidden="true">↗</span></a>
           </article>
         </div>
-        <p class="pricing__note reveal">Домен и хостинг оформляются на вас и оплачиваются по тарифу — поможем подключить. Реклама и SEO в стоимость не входят.</p>
+
+        <p class="fineprint" data-reveal>Домен и хостинг оформляются на вас и оплачиваются по тарифу — поможем подключить. Реклама и SEO в стоимость не входят.</p>
       </div>
     </section>
 
-    <!-- PROCESS -->
-    <section class="process" id="process" aria-labelledby="process-h">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <p class="eyebrow"><span class="eyebrow__num">05</span> Процесс</p>
-            <h2 id="process-h">Четыре взмаха<br>кисти.</h2>
-          </div>
+    <section class="section" id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <span class="sec-num">03</span>
+          <h2 id="process-title">Как это проходит</h2>
+          <p class="sec-note">Четыре шага — от сообщения до публикации.</p>
         </div>
+
         <ol class="steps">
-          <li class="step reveal">
-            <span class="step__num">01</span>
+          <li class="step" data-reveal>
+            <span class="step-num">01</span>
             <h3>Заявка</h3>
-            <p>Пишете в WhatsApp или Telegram. Рассказываете про бизнес и цены — 10 минут.</p>
+            <p>Пишете в WhatsApp или Telegram, рассказываете про бизнес и цены — 10 минут.</p>
           </li>
-          <li class="step reveal">
-            <span class="step__num">02</span>
+          <li class="step" data-reveal>
+            <span class="step-num">02</span>
             <h3>Концепт</h3>
             <p>Собираем структуру, текст и дизайн. Показываем первый вариант — правим, пока не станет вашим.</p>
           </li>
-          <li class="step reveal">
-            <span class="step__num">03</span>
-            <h3>2 дня</h3>
-            <p>Собираем сайт, наполняем, проверяем на телефоне и компьютере.</p>
+          <li class="step" data-reveal>
+            <span class="step-num">03</span>
+            <h3>Сборка</h3>
+            <p>Собираем сайт, наполняем и проверяем на телефоне и компьютере. Обычно — 2 дня.</p>
           </li>
-          <li class="step reveal">
-            <span class="step__num">04</span>
+          <li class="step" data-reveal>
+            <span class="step-num">04</span>
             <h3>Публикация</h3>
             <p>Выкладываем на домен, отдаём исходник. Платите после того, как всё устроит.</p>
           </li>
@@ -338,47 +286,49 @@
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section class="contact" id="contact" aria-labelledby="contact-h">
-      <div class="contact__bg" aria-hidden="true"></div>
-      <div class="container contact__inner">
-        <p class="eyebrow eyebrow--light"><span class="eyebrow__num">06</span> Старт</p>
-        <h2 id="contact-h">Готовы<br><span>начать?</span></h2>
-        <p class="contact__lead">Напишите — покажем похожие работы и сделаем ваш сайт за 2 дня. Без предоплаты.</p>
-        <div class="contact__links">
-          <a class="contact__link" href="https://wa.me/79135100623" target="_blank" rel="noopener">
-            <span>WhatsApp</span><strong>Тимофей</strong><em>↗</em>
-          </a>
-          <a class="contact__link" href="https://t.me/IScrooge" target="_blank" rel="noopener">
-            <span>Telegram</span><strong>@IScrooge</strong><em>↗</em>
-          </a>
-          <a class="contact__link" href="https://vk.ru/dxoxoxoxo" target="_blank" rel="noopener">
-            <span>ВКонтакте</span><strong>LUVA</strong><em>↗</em>
-          </a>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-head" data-reveal>
+          <span class="sec-num">04</span>
+          <h2 id="contact-title">Расскажите,<br><em>что нужно.</em></h2>
+          <p class="contact-lead">Напишите в любой мессенджер — ответим, покажем похожие работы и скажем, что можно сделать за 2 дня.</p>
         </div>
-        <p class="contact__sign" aria-hidden="true">Luva.</p>
-        <p class="contact__jp" lang="ja" aria-hidden="true">意志は形になる。</p>
+
+        <ul class="contact-links">
+          <li data-reveal>
+            <a href="https://wa.me/79135100623" target="_blank" rel="noopener">
+              <span class="cl-name">WhatsApp</span>
+              <span class="cl-detail">Тимофей</span>
+              <span class="cl-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li data-reveal>
+            <a href="https://t.me/IScrooge" target="_blank" rel="noopener">
+              <span class="cl-name">Telegram</span>
+              <span class="cl-detail">@IScrooge</span>
+              <span class="cl-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li data-reveal>
+            <a href="https://vk.ru/dxoxoxoxo" target="_blank" rel="noopener">
+              <span class="cl-name">ВКонтакте</span>
+              <span class="cl-detail">LUVA</span>
+              <span class="cl-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+
+        <footer class="contact-foot">
+          <span>© 2026 LUVA · Красноярск</span>
+          <span>Сайты для малого бизнеса</span>
+          <a href="#top">Наверх ↑</a>
+        </footer>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer__inner">
-      <a class="logo" href="#top" aria-label="LUVA — на главную">
-        <span class="logo__mark" aria-hidden="true">L</span>
-        <span class="logo__text">LUVA<small>studio</small></span>
-      </a>
-      <nav class="footer__nav" aria-label="Страницы">
-        <a href="#works">Работы</a>
-        <a href="#services">Цены</a>
-        <a href="#process">Процесс</a>
-        <a href="#contact">Контакт</a>
-      </nav>
-      <p>Сайты для малого бизнеса · Красноярск</p>
-      <p>© 2026 LUVA</p>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
+  <div class="preview" id="workPreview" aria-hidden="true">
+    <img src="assets/img/work-remont.jpg" alt="">
+  </div>
 </body>
 </html>

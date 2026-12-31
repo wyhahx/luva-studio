@@ -17,7 +17,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    (function (h) {
+      h.classList.add('js');
+      try {
+        var q = location.search || '';
+        var force = /[?&]intro=1(?:&|$)/.test(q);
+        var skip = /[?&]no-intro=1(?:&|$)/.test(q);
+        var seen = false;
+        try { seen = sessionStorage.getItem('luva-intro') === '1'; } catch (e) {}
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!skip && !reduce && (force || !seen)) h.classList.add('intro-prep');
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
   <style>:focus-visible{outline:2px solid #1e3bff;outline-offset:4px}</style>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
@@ -35,11 +48,37 @@
   </script>
 </head>
 <body>
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-rain" id="introRain"></div>
+    <div class="intro-stage">
+      <div class="intro-umbrella">
+        <svg viewBox="30 0 140 172" width="140" height="172" aria-hidden="true" focusable="false">
+          <circle class="intro-ring intro-ring--a" cx="100" cy="82" r="70" fill="none" stroke="#1e3bff" stroke-width="1.5"/>
+          <circle class="intro-ring intro-ring--b" cx="100" cy="82" r="70" fill="none" stroke="#1e3bff" stroke-width="1.5"/>
+          <g class="intro-canopy">
+            <path d="M36 82 A64 64 0 0 1 164 82 A16 16 0 0 1 132 82 A16 16 0 0 1 100 82 A16 16 0 0 1 68 82 A16 16 0 0 1 36 82 Z" fill="#15130f"/>
+          </g>
+          <path class="intro-handle" d="M100 82 V152 A12 12 0 0 1 76 152 V138" fill="none" stroke="#15130f" stroke-width="7" stroke-linecap="round"/>
+          <circle class="intro-dot" cx="100" cy="8" r="5" fill="#1e3bff"/>
+        </svg>
+      </div>
+      <div class="intro-word"><span>L</span><span>U</span><span>V</span><span>A</span></div>
+      <p class="intro-sub">Студия сайтов · Красноярск</p>
+    </div>
+  </div>
+
   <a class="skip-link" href="#works">Перейти к работам</a>
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="logo" href="#top" aria-label="LUVA — на главную">LUVA<span class="logo-dot" aria-hidden="true"></span></a>
+      <a class="logo" href="#top" aria-label="LUVA — на главную">
+        <svg class="logo-mark" viewBox="33 0 134 170" width="134" height="170" aria-hidden="true" focusable="false">
+          <path d="M36 82 A64 64 0 0 1 164 82 A16 16 0 0 1 132 82 A16 16 0 0 1 100 82 A16 16 0 0 1 68 82 A16 16 0 0 1 36 82 Z" fill="currentColor"/>
+          <circle cx="100" cy="8" r="5" fill="#1e3bff"/>
+          <path d="M100 82 V152 A12 12 0 0 1 76 152 V138" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-word">LUVA</span>
+      </a>
       <nav class="nav" aria-label="Основная навигация">
         <a href="#works">Работы</a>
         <a href="#prices">Цены</a>

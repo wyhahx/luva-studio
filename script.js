@@ -3,6 +3,53 @@
 (function () {
   'use strict';
 
+  // --- Интро: дождь, зонт раскрывается, из-под него появляется LUVA ---
+  var root = document.documentElement;
+  var intro = document.getElementById('intro');
+  if (intro && root.classList.contains('intro-prep')) {
+    var rain = document.getElementById('introRain');
+    if (rain) {
+      for (var r = 0; r < 38; r++) {
+        var drop = document.createElement('i');
+        drop.style.left = (Math.random() * 102 - 1).toFixed(2) + '%';
+        drop.style.height = (10 + Math.random() * 28).toFixed(0) + 'px';
+        drop.style.animationDuration = (0.65 + Math.random() * 0.9).toFixed(2) + 's';
+        drop.style.animationDelay = (-Math.random() * 1.4).toFixed(2) + 's';
+        drop.style.opacity = (0.2 + Math.random() * 0.45).toFixed(2);
+        rain.appendChild(drop);
+      }
+    }
+
+    root.classList.add('intro-lock');
+
+    var introDone = false;
+    var introTimers = [];
+
+    var finishIntro = function (instant) {
+      if (introDone) return;
+      introDone = true;
+      introTimers.forEach(function (t) { clearTimeout(t); });
+      intro.classList.add('is-out');
+      root.classList.remove('intro-lock');
+      try { sessionStorage.setItem('luva-intro', '1'); } catch (e) {}
+      var hide = function () {
+        intro.style.display = 'none';
+        root.classList.remove('intro-prep');
+      };
+      if (instant) { hide(); } else { setTimeout(hide, 650); }
+    };
+
+    intro.addEventListener('click', function () { finishIntro(false); });
+    document.addEventListener('keydown', function (event) {
+      if (introDone) return;
+      if (event.key === 'Escape' || event.key === ' ' || event.key === 'Enter' || event.key === 'ArrowDown' || event.key === 'PageDown') {
+        finishIntro(false);
+      }
+    });
+
+    introTimers.push(setTimeout(function () { finishIntro(false); }, 2500));
+  }
+
   // --- Появление блоков при прокрутке ---
   var revealEls = document.querySelectorAll('[data-reveal]');
   if ('IntersectionObserver' in window && revealEls.length) {

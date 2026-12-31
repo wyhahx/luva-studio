@@ -32,11 +32,42 @@
       intro.classList.add('is-out');
       root.classList.remove('intro-lock');
       try { sessionStorage.setItem('luva-intro', '1'); } catch (e) {}
+
       var hide = function () {
         intro.style.display = 'none';
         root.classList.remove('intro-prep');
       };
-      if (instant) { hide(); } else { setTimeout(hide, 650); }
+
+      var umb = intro.querySelector('.intro-umbrella');
+      var mark = document.querySelector('.logo-mark');
+      var canFly = !instant && umb && mark && typeof umb.animate === 'function' && mark.getBoundingClientRect().width > 0;
+
+      if (!canFly) { hide(); return; }
+
+      // Зонт улетает в шапку и садится на место знака в логотипе (FLIP: из своего прямоугольника в прямоугольник .logo-mark)
+      var from = umb.getBoundingClientRect();
+      var to = mark.getBoundingClientRect();
+      var dx = (to.left + to.width / 2) - (from.left + from.width / 2);
+      var dy = (to.top + to.height / 2) - (from.top + from.height / 2);
+      var sc = to.width / from.width;
+      var dur = 680;
+
+      // Фон растворяется, пока зонт летит, текст интро гаснет
+      intro.animate(
+        [{ backgroundColor: 'rgba(242, 238, 228, 1)' }, { backgroundColor: 'rgba(242, 238, 228, 0)' }],
+        { duration: 420, easing: 'ease-out', fill: 'forwards' }
+      );
+      var text = intro.querySelector('.intro-text');
+      if (text) text.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-out', fill: 'forwards' });
+
+      umb.style.animation = 'none';
+      umb.animate([
+        { transform: 'translate(0px, 0px) scale(1)', offset: 0, easing: 'cubic-bezier(.25,.6,.35,1)' },
+        { transform: 'translate(' + (dx * 0.55).toFixed(1) + 'px, ' + (dy * 0.55 - 24).toFixed(1) + 'px) scale(' + Math.sqrt(sc).toFixed(3) + ')', offset: 0.5, easing: 'cubic-bezier(.4,0,.6,1)' },
+        { transform: 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px) scale(' + sc.toFixed(4) + ')' }
+      ], { duration: dur, easing: 'linear', fill: 'forwards' });
+
+      setTimeout(hide, dur + 60);
     };
 
     intro.addEventListener('click', function () { finishIntro(false); });

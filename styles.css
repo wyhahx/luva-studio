@@ -796,6 +796,82 @@ section[id] { scroll-margin-top: 80px; }
   color: var(--muted);
 }
 
+/* ---------- addons (допродажи к сайту) ---------- */
+
+.addons {
+  margin-top: clamp(32px, 4.5vw, 56px);
+  border-top: 1px solid var(--ink);
+  padding-top: clamp(20px, 2.6vw, 32px);
+}
+.addons-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 14px;
+}
+.addons-head h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  letter-spacing: -.01em;
+  line-height: 1.1;
+}
+.addons-lead {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.addons-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.addon {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  column-gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.addon-main { display: block; }
+.addon-name {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+  line-height: 1.2;
+}
+.addon-desc {
+  display: block;
+  margin-top: 3px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.addon-term {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.addon-price {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1.6vw, 1.45rem);
+  line-height: 1.1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ---------- process ---------- */
 
 .steps {
@@ -970,6 +1046,19 @@ section[id] { scroll-margin-top: 80px; }
   .nav { display: none; }
   .masthead--right { display: none; }
   .stamp { display: none; }
+
+  .addon {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "main price"
+      "main term";
+    align-items: start;
+    column-gap: 14px;
+    row-gap: 4px;
+  }
+  .addon-main { grid-area: main; }
+  .addon-price { grid-area: price; justify-self: end; }
+  .addon-term { grid-area: term; justify-self: end; text-align: right; }
 
   .work-link {
     grid-template-columns: 28px 72px minmax(0, 1fr) 22px;

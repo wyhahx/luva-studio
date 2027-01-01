@@ -816,10 +816,8 @@ section[id] { scroll-margin-top: 80px; }
   gap: clamp(14px, 1.8vw, 22px);
 }
 .addon-card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: clamp(18px, 2vw, 26px);
+  display: block;
+  padding: 0;
   border: 1px solid rgba(242, 238, 228, .22);
   background: rgba(242, 238, 228, .04);
   transition: background .2s var(--ease), border-color .2s var(--ease);
@@ -977,15 +975,31 @@ section[id] { scroll-margin-top: 80px; }
   color: rgba(242, 238, 228, .55);
 }
 
-/* ---------- кнопка «Подробнее» в карточке доп. услуги ---------- */
+/* ---------- карточка доп. услуги раскрывается целиком ---------- */
 
-.addon-more { margin-top: 4px; }
-.addon-more summary {
+.addon-more { display: block; }
+.addon-sum {
   list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(18px, 2vw, 26px);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+}
+.addon-sum::-webkit-details-marker { display: none; }
+.addon-sum:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.addon-card:has(.addon-more[open]) { border-color: rgba(169, 184, 255, .55); background: rgba(242, 238, 228, .07); }
+
+.addon-toggle {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  cursor: pointer;
+  align-self: flex-start;
+  margin-top: 4px;
   font-family: var(--mono);
   font-size: 11px;
   letter-spacing: .12em;
@@ -995,11 +1009,17 @@ section[id] { scroll-margin-top: 80px; }
   padding: 7px 12px;
   transition: background .2s var(--ease), border-color .2s var(--ease);
 }
-.addon-more summary::-webkit-details-marker { display: none; }
-.addon-more summary::after { content: "+"; font-size: 13px; line-height: 1; }
-.addon-more[open] summary::after { content: "\2212"; }
-.addon-more summary:hover { background: rgba(169, 184, 255, .12); border-color: rgba(169, 184, 255, .8); }
-.addon-more-body { padding-top: 10px; display: grid; gap: 6px; }
+.addon-toggle::after { content: "+"; font-size: 13px; line-height: 1; }
+.addon-more[open] .addon-toggle::after { content: "\2212"; }
+.addon-more[open] .addon-toggle { background: rgba(169, 184, 255, .12); border-color: rgba(169, 184, 255, .8); }
+.addon-sum:hover .addon-toggle { background: rgba(169, 184, 255, .12); border-color: rgba(169, 184, 255, .8); }
+
+.addon-more-body {
+  padding: 12px clamp(18px, 2vw, 26px) clamp(18px, 2vw, 26px);
+  border-top: 1px solid rgba(242, 238, 228, .14);
+  display: grid;
+  gap: 6px;
+}
 .addon-more-body p {
   margin: 0;
   font-size: 13px;
@@ -1184,6 +1204,7 @@ section[id] { scroll-margin-top: 80px; }
   .masthead--right { display: none; }
   .stamp { display: none; }
   .addons-grid { grid-template-columns: 1fr; }
+  .addon-toggle { align-self: stretch; padding: 10px 12px; }
 
   .work-link {
     grid-template-columns: 28px 72px minmax(0, 1fr) 22px;

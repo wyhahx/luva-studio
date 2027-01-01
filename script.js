@@ -3,6 +3,76 @@
 (function () {
   'use strict';
 
+  // --- Яндекс.Метрика: впиши номер счётчика из metrika.yandex.ru (только цифры) ---
+  var YM_ID = 0;
+  if (YM_ID) {
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+      m[i].l = 1 * new Date();
+      k = e.createElement(t); a = e.getElementsByTagName(t)[0];
+      k.async = 1; k.src = r; a.parentNode.insertBefore(k, a);
+    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+    window.ym(YM_ID, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: false });
+  }
+
+  // --- Заявка: три поля -> WhatsApp с готовым сообщением ---
+  var leadForm = document.getElementById('leadForm');
+  if (leadForm) {
+    var WA = '79135100623';
+    var fName = document.getElementById('f-name');
+    var fNiche = document.getElementById('f-niche');
+    var fWish = document.getElementById('f-wish');
+    var statusEl = document.getElementById('formStatus');
+
+    var setErr = function (field, errEl, msg) {
+      if (msg) {
+        field.setAttribute('aria-invalid', 'true');
+        if (errEl) { errEl.textContent = msg; errEl.hidden = false; }
+        return true;
+      }
+      field.removeAttribute('aria-invalid');
+      if (errEl) { errEl.textContent = ''; errEl.hidden = true; }
+      return false;
+    };
+
+    leadForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var badName = setErr(fName, document.getElementById('f-name-err'), fName.value.trim() ? '' : 'Напишите, как к вам обращаться');
+      var badNiche = setErr(fNiche, document.getElementById('f-niche-err'), fNiche.value.trim() ? '' : 'Укажите бизнес или нишу');
+      if (badName || badNiche) {
+        if (statusEl) statusEl.hidden = true;
+        (badName ? fName : fNiche).focus();
+        return;
+      }
+      var text = 'Здравствуйте! Меня зовут ' + fName.value.trim() + '. Бизнес: ' + fNiche.value.trim() + '.';
+      var wish = fWish.value.trim();
+      if (wish) text += ' Что нужно на сайте: ' + wish + '.';
+      text += ' Хочу сайт за 15 000 ₽.';
+      var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text);
+      var w = window.open(url, '_blank', 'noopener');
+      if (statusEl) {
+        statusEl.textContent = '';
+        var s = document.createElement('span');
+        s.textContent = w ? 'Открыл WhatsApp в новой вкладке. Если не открылось — ' : 'Не удалось открыть автоматически — ';
+        var lnk = document.createElement('a');
+        lnk.href = url; lnk.target = '_blank'; lnk.rel = 'noopener';
+        lnk.textContent = 'откройте чат в WhatsApp';
+        statusEl.appendChild(s); statusEl.appendChild(lnk); statusEl.appendChild(document.createTextNode('.'));
+        statusEl.hidden = false;
+      }
+    });
+
+    [[fName, 'f-name-err'], [fNiche, 'f-niche-err']].forEach(function (pair) {
+      pair[0].addEventListener('input', function () {
+        if (pair[0].getAttribute('aria-invalid') === 'true') {
+          pair[0].removeAttribute('aria-invalid');
+          var er = document.getElementById(pair[1]);
+          if (er) { er.textContent = ''; er.hidden = true; }
+        }
+      });
+    });
+  }
+
   // --- Интро: дождь, зонт раскрывается, из-под него появляется LUVA ---
   var root = document.documentElement;
   var intro = document.getElementById('intro');

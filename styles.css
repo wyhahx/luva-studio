@@ -977,70 +977,36 @@ section[id] { scroll-margin-top: 80px; }
   color: rgba(242, 238, 228, .55);
 }
 
-/* ---------- что и как делается (доп. услуги) ---------- */
+/* ---------- кнопка «Подробнее» в карточке доп. услуги ---------- */
 
-.addons-how {
-  margin-top: clamp(28px, 3.4vw, 44px);
-  padding-top: clamp(18px, 2.4vw, 30px);
-  border-top: 1px solid rgba(242, 238, 228, .18);
-}
-.addons-how-title {
-  margin: 0 0 8px;
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: clamp(1.4rem, 2vw, 1.9rem);
-  line-height: 1.1;
-  letter-spacing: -.01em;
-  color: var(--paper);
-}
-.addons-how-lead {
-  margin: 0 0 16px;
-  max-width: 70ch;
-  font-size: 14px;
-  line-height: 1.5;
-  color: rgba(242, 238, 228, .68);
-}
-.how { border-top: 1px solid rgba(242, 238, 228, .14); }
-.how:last-child { border-bottom: 1px solid rgba(242, 238, 228, .14); }
-.how summary {
+.addon-more { margin-top: 4px; }
+.addon-more summary {
   list-style: none;
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  padding: 12px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   cursor: pointer;
-  font-size: 15px;
-  color: var(--paper);
-}
-.how summary::-webkit-details-marker { display: none; }
-.how summary::after {
-  content: "+";
-  margin-left: auto;
-  font-family: var(--mono);
-  color: var(--accent-soft);
-}
-.how[open] summary::after { content: "\2212"; }
-.how-name { min-width: 0; }
-.how-term {
   font-family: var(--mono);
   font-size: 11px;
-  letter-spacing: .08em;
+  letter-spacing: .12em;
   text-transform: uppercase;
-  color: rgba(242, 238, 228, .55);
+  color: var(--accent-soft);
+  border: 1px solid rgba(169, 184, 255, .45);
+  padding: 7px 12px;
+  transition: background .2s var(--ease), border-color .2s var(--ease);
 }
-.how-body {
-  padding: 0 0 14px;
-  max-width: 80ch;
-  display: grid;
-  gap: 6px;
-}
-.how-body p {
+.addon-more summary::-webkit-details-marker { display: none; }
+.addon-more summary::after { content: "+"; font-size: 13px; line-height: 1; }
+.addon-more[open] summary::after { content: "\2212"; }
+.addon-more summary:hover { background: rgba(169, 184, 255, .12); border-color: rgba(169, 184, 255, .8); }
+.addon-more-body { padding-top: 10px; display: grid; gap: 6px; }
+.addon-more-body p {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: 13px;
+  line-height: 1.5;
   color: rgba(242, 238, 228, .75);
 }
-.how-body strong { color: var(--paper); font-weight: 600; }
+.addon-more-body strong { color: var(--paper); font-weight: 600; }
 
 /* ---------- process ---------- */
 

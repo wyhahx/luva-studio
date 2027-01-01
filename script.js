@@ -4,7 +4,7 @@
   'use strict';
 
   // --- Яндекс.Метрика: впиши номер счётчика из metrika.yandex.ru (только цифры) ---
-  var YM_ID = 0;
+  var YM_ID = 116774608;
   if (YM_ID) {
     (function (m, e, t, r, i, k, a) {
       m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
